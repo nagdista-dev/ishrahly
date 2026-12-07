@@ -80,8 +80,11 @@ a coloured bar alone isn't a finding.
 | Symptom | Fix |
 |---|---|
 | Long code line scrolls horizontally | Wrap is engine-side; shorten/trim the line or split the slide (>15 lines) |
+| Code bottom lines clipped (no scroll) | Wrapped long lines overflow even ≤15 logical lines — trim long lines (count wrapped lines), split the slide; test at 390×844 (`qa.md`) |
+| Sources slide explodes (two-column) | Entries >8 or very long URLs — use `list`, split at 8, keep entries ≤120 chars (`slide-types.md`) |
+| Statement text clipped at top (full-bleed) | Max-budget full-bleed overflows desktop — use `left`/`center` variant (`slide-types.md`) |
 | Focus lost behind offscreen slide | Engine sets `aria-hidden`/`inert`; verify in keyboard script (`qa.md` §3) |
 | Overview doesn't fit | That's allowed — overview scrolls internally, deck never does |
 | Print shows chrome/quiz | Print CSS hides them; hard-refresh print preview after engine edits |
-| Deep link lands on slide 0 | `#/slide-id` must match a real kebab-case id; validator checks duplicates |
+| Deep link lands on slide 0 | `#/slide-id` must match a real kebab-case id; validator checks duplicates + kebab format (but not missing ids — always set one explicitly) |
 | Deck looks like the last one | Sameness audit failed — change direction, not words (`art-direction.md`) |

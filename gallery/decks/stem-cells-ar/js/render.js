@@ -832,7 +832,7 @@ window.Ishrahly = window.Ishrahly || {};
 
     /* Quiz placeholder (quiz.js fills the sheet; deck.js calls quiz.init) */
     var quizMode = meta.quizMode || "inline";
-    if (slide.quiz && quizMode === "inline") {
+    if (slide.quiz && quizMode === "inline" && type !== "cover" && type !== "recap" && type !== "sources") {
       var barText = tFor(lang, "quizBar");
       var bar = el("button", { class: "quiz-bar", type: "button" }, [
         el("span", { class: "quiz-bar__dot", "aria-hidden": "true" }),
@@ -873,7 +873,7 @@ window.Ishrahly = window.Ishrahly || {};
 
     /* Standalone convenience: if quiz.js is already loaded, init now.
        quiz.init is idempotent, and deck.js may safely call it again. */
-    if (slide.quiz && quizMode === "inline" && Ishrahly.quiz && typeof Ishrahly.quiz.init === "function") {
+    if (slide.quiz && quizMode === "inline" && type !== "cover" && type !== "recap" && type !== "sources" && Ishrahly.quiz && typeof Ishrahly.quiz.init === "function") {
       try { Ishrahly.quiz.init(section, slide.quiz, slideId); } catch (e) { /* quiz is progressive enhancement */ }
     }
 

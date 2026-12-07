@@ -203,3 +203,26 @@ test("remote media in markup warns", () => {
   const result = validateDeck(deck);
   assert.ok(result.warnings.some((w) => /remote media/.test(w)), result.warnings.join("; "));
 });
+
+test("no-whitespace handler attribute is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].html = '<img src="x"onerror="alert(1)">';
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /forbidden markup/.test(e)), result.errors.join("; "));
+});
+
+test("quiz on recap slide is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[deck.slides.length - 1].quiz = {
+    question: "q?", options: ["a", "b", "c"], correct: 0, explanation: "e", concept: "c",
+  };
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /quiz on a recap/.test(e)), result.errors.join("; "));
+});
+
+test("missing slide id is an error", () => {
+  const deck = structuredClone(baseDeck());
+  delete deck.slides[1].id;
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /missing slide id/.test(e)), result.errors.join("; "));
+});

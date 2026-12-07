@@ -56,6 +56,12 @@
   direction: rtl;
 }
 
+/* Explicit per-visual direction wins over the deck direction. */
+
+[dir="rtl"] .flow[dir="ltr"] {
+  direction: ltr;
+}
+
 [dir="rtl"] .flow__label,
 [dir="rtl"] .timeline__label,
 [dir="rtl"] .compare__title {

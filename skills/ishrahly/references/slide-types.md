@@ -88,3 +88,19 @@ headlines ("…continued" is a smell — retitle the second idea properly),
 or move detail to the quiz explanation. Code >15 lines: show the essential
 slice, caption the rest. Sources >8: second `sources` slide.
 Worked fixes: `troubleshooting.md`.
+
+## Stress-verified limits (adversarial QA, not just budgets)
+
+- **Code wraps count.** 15 logical lines with 200-char lines overflow
+  (bottom lines clip) at 1280×720 and 390×844 — count *wrapped* lines,
+  keep long lines short, and browser-test at 390×844. See `qa.md`.
+- **Statement `full-bleed` at max budget** (14w title + 30w body) overflows
+  the top at desktop widths. Prefer `left`/`center` for long statements.
+- **`sources` `two-column`:** capped at 4 rows in CSS, so 8 entries lay out
+  2×4. Entries >120 chars are validator *errors* (see `accuracy.md`).
+- **Quiz on cover/recap/sources:** validator *errors*, and the engine
+  ignores such quizzes. Omit `quiz` there.
+- **Missing slide `id`:** validator *errors* (id is required, kebab-case);
+  set explicit ids for deep links to work.
+- **Sources count:** >8 per slide is a validator *warning* — split into a
+  second `sources` slide.

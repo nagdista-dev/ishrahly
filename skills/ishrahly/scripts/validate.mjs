@@ -134,7 +134,7 @@ function slideLabel(slide, index) {
     : `slide at index ${index}`;
 }
 
-const HANDLER_RE = /(?:^|[\s/])on\w+\s*=/i;
+const HANDLER_RE = /\bon\w+\s*=/i;
 const BLOCKED_TAG_RE = /<(script|iframe|object|embed|form|base|meta|link|frame|frameset|applet|style)[\s/>]/i;
 const DANGEROUS_SCHEME_RE = /^(javascript|vbscript|livescript|mocha):/;
 const DATA_IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/;
@@ -322,8 +322,15 @@ export function validateDeck(deckInput) {
       }
     }
 
+    if (!hasValue(slide.id)) {
+      errors.push(`${label}: missing slide id (required, kebab-case)`);
+    }
+
     // Quiz (§20.1 errors, §20.2 warnings).
     if (slide.quiz !== undefined && slide.quiz !== null) {
+      if (slide.type === "cover" || slide.type === "recap" || slide.type === "sources") {
+        errors.push(`${label}: quiz on a ${slide.type} slide is not allowed (teaching slides only)`);
+      }
       const quiz = typeof slide.quiz === "object" ? slide.quiz : {};
       const options = Array.isArray(quiz.options) ? quiz.options : null;
       if (!options || options.length < 3 || options.length > 4) {
@@ -383,9 +390,25 @@ export function validateDeck(deckInput) {
     }
 
     if (visual && typeof visual === "object" && visual.type === "code" && typeof visual.code === "string") {
-      const lines = visual.code ? visual.code.split(/\r?\n/).length : 0;
-      if (lines > 15) {
-        warnings.push(`${label}: code is ${lines} lines (limit 15)`);
+      const codeLines = visual.code ? visual.code.split(/\r?\n/) : [];
+      if (codeLines.length > 15) {
+        warnings.push(`${label}: code is ${codeLines.length} lines (limit 15)`);
+      }
+      const longLine = codeLines.reduce((max, l) => Math.max(max, l.length), 0);
+      if (longLine > 100) {
+        warnings.push(
+          `${label}: longest code line is ${longLine} chars; wrapped lines overflow — count wrapped lines, keep lines short`,
+        );
+      }
+    }
+
+    if (slide.type === "statement" && slide.layout === "full-bleed") {
+      const titleWords = wordCount(slide.title);
+      const bodyWords = wordCount(slide.body);
+      if (titleWords > 10 || bodyWords > 20) {
+        warnings.push(
+          `${label}: full-bleed statement near max budget clips at desktop widths — shorten or use left/center`,
+        );
       }
     }
 
@@ -412,7 +435,7 @@ export function validateDeck(deckInput) {
         for (const entry of slide.sources) {
           const text = typeof entry === "string" ? entry : String(entry?.title ?? entry?.url ?? entry?.href ?? "");
           if (text.length > 120) {
-            warnings.push(`${label}: source entry is ${text.length} chars (limit 120)`);
+            errors.push(`${label}: source entry is ${text.length} chars (limit 120)`);
           }
         }
       }

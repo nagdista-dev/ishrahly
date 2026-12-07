@@ -57,6 +57,9 @@ Mixed-direction content is where RTL decks break. Rules:
 - [ ] Track moves positive X in RTL; prev/next buttons+arrows swap sides.
 - [ ] Text aligned start (right); lists, eyebrows, footers mirror.
 - [ ] Flow/timeline diagrams run right→left with mirrored arrows.
+      (`visual.direction` sets the element's `dir` attribute, but computed
+      direction may stay `rtl` in an RTL deck — verify visually in QA,
+      don't trust the attribute.)
 - [ ] Code/Latin/math runs LTR-isolated (above); quiz sheet mirrors.
 - [ ] No clipped diacritics, no broken letter shaping, no wrapped Latin runs.
 

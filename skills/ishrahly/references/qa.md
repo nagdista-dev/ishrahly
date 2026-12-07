@@ -87,4 +87,7 @@ unclipped · numerals match `meta.numerals` · native-speaker review noted.
 Slide taller than stage at 390×844 (split it — `troubleshooting.md`) ·
 quiz sheet taller than stage (shorten) · code line overflow (wrap/split) ·
 chart starting non-zero silently · Arabic glyph boxes or broken joining
-(fallback pair, `rtl-i18n.md`) · focus landing behind offscreen slides.
+(fallback pair, `rtl-i18n.md`) · focus landing behind offscreen slides ·
+**stress-verified traps:** 15 wrapped code lines clipping at desktop,
+`full-bleed` statement at max budget overflowing the top, and the broken
+`sources` `two-column` variant — eyeball all three (`slide-types.md`).

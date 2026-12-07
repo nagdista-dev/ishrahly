@@ -127,9 +127,9 @@ window.ISHRAHLY_DECK = {
           '<circle cx="90" cy="150" r="52" fill="none" stroke="currentColor" stroke-width="2"/>' +
           '<text x="90" y="146" text-anchor="middle" font-size="16" fill="currentColor">جذعية</text>' +
           '<text x="90" y="168" text-anchor="middle" font-size="16" fill="currentColor">دموية</text>' +
-          '<line x1="142" y1="110" x2="250" y2="60" stroke="currentColor" stroke-width="2"/>' +
-          '<line x1="142" y1="150" x2="250" y2="150" stroke="currentColor" stroke-width="2"/>' +
-          '<line x1="142" y1="190" x2="250" y2="240" stroke="currentColor" stroke-width="2"/>' +
+          '<line x1="142" y1="110" x2="296" y2="60" stroke="currentColor" stroke-width="2"/>' +
+          '<line x1="142" y1="150" x2="296" y2="150" stroke="currentColor" stroke-width="2"/>' +
+          '<line x1="142" y1="190" x2="296" y2="240" stroke="currentColor" stroke-width="2"/>' +
           '<circle cx="330" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="2"/>' +
           '<text x="330" y="66" text-anchor="middle" font-size="15" fill="currentColor">حمراء</text>' +
           '<circle cx="330" cy="150" r="34" fill="none" stroke="currentColor" stroke-width="2"/>' +

@@ -1,7 +1,7 @@
 // Golden deck — The 2008 Financial Crisis (EN, Paper/data)
 window.ISHRAHLY_DECK = {
   meta: {
-    title: "The 2008 Crisis, in Eight Slides",
+    title: "The 2008 Crisis, in Nine Slides",
     subtitle: "Bad loans, safe labels, borrowed money — and who paid",
     author: "ishrahly",
     language: "en",
@@ -30,7 +30,7 @@ window.ISHRAHLY_DECK = {
       layout: "number",
       eyebrow: "The 2008 crisis",
       title: "What $639 billion of losses actually looked like",
-      subtitle: "Why safe bonds were not safe, in eight slides and no jargon.",
+      subtitle: "Why safe bonds were not safe, in nine slides and no jargon.",
       visual: {
         type: "stat",
         value: "$639B",
@@ -106,7 +106,7 @@ window.ISHRAHLY_DECK = {
       layout: "vertical",
       eyebrow: "The mechanism",
       title: "Leverage turns a loss into a collapse",
-      body: "Borrowed money magnifies both directions. A small fall in asset values can wipe out the owners' stake entirely.",
+      body: "Borrowed money magnifies both directions \u2014 a small fall can erase the owners' stake.",
       visual: {
         type: "flow",
         items: ["borrow heavily to buy assets", "prices dip slightly", "losses exceed the owners' stake", "lenders demand repayment now", "forced sales push prices lower"],
@@ -168,12 +168,19 @@ window.ISHRAHLY_DECK = {
       },
     },
     {
-      id: "recap-sources",
+      id: "recap",
       type: "recap",
       layout: "three-up",
       eyebrow: "Keep these three",
       title: "The crisis in three lines",
       body: "Bad loans were packaged as safe bonds.\nLeverage turned losses into collapses.\nGovernments bought trust back; workers paid the bill.",
+    },
+    {
+      id: "sources",
+      type: "sources",
+      layout: "list",
+      eyebrow: "Sources",
+      title: "Where this came from",
       sources: [
         "Financial Crisis Inquiry Commission (2011), The Financial Crisis Inquiry Report — https://www.govinfo.gov/app/details/GPO-FCIC",
         "Federal Reserve, History of the crisis — https://www.federalreserve.gov/",

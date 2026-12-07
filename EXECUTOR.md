@@ -26,15 +26,21 @@ Do not start coding before reading all four.
 - `tasks/plan.md` — task-level plan.
 - `EXECUTOR.md` — this handoff.
 
+**Done (2026-12-07, Phases 0–5 + M6 local):**
+
+- Template engine (CSS/JS), validator/bundler/audit, tests — M1/M2 checkpoints passed in headless Chrome (no console errors, no overflow at 1280×720 / 1920×1080 / 390×844).
+- `SKILL.md` (297 lines) + 12 references + repo `README.md` — M3.
+- Three golden decks + gallery page + screenshots + hero GIF — M4 (sameness audit: `SAMENESS-AUDIT.md`).
+- Six eval cases created and run; benchmark in `evals/benchmark.md` (6/6 pass, single-run self-graded — see limitations there).
+- GitHub Pages workflow (`.github/workflows/pages.yml`) publishes `gallery/`.
+
 **Not done:**
 
-- No `SKILL.md`.
-- No template engine.
-- No CSS/JS.
-- No golden decks.
-- No README, gallery, or launch kit.
+- Publish to GitHub under the real `<owner>` handle (repo creation, Pages enable, tag `v1.0.0`, install-command verification against the live repo) — blocked on owner handle/repo.
+- Native-speaker review of the Arabic golden deck (owner M4 checkpoint).
+- Launch kit announcements (drafts can be prepared from `README.md`; posting is an owner action).
 
-**Start at Phase 0, Task 0.1.**
+**Next action:** owner reviews golden decks (especially Arabic), picks the GitHub handle, then Task 6.3/6.4/6.6.
 
 ---
 

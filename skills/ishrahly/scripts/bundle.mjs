@@ -58,9 +58,17 @@ function assetToDataUri(file, referencedFrom) {
 }
 
 function inlineCssUrls(css, cssDir, cssFile, folder) {
-  return css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (match, _quote, rawUrl) => {
-    const url = rawUrl.trim();
+  // Quoted alternatives first: a quoted data: URI may contain the other
+  // quote character (and even a literal "url(...)" inside an SVG filter
+  // reference), which must not be matched as a nested url().
+  return css.replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^'")]+?))\s*\)/g, (match, dq, sq, uq) => {
+    const url = (dq ?? sq ?? uq ?? "").trim();
     if (!url || isExternal(url)) return match;
+    let decoded = url;
+    try {
+      decoded = decodeURIComponent(url);
+    } catch {}
+    if (decoded.startsWith("#")) return match;
     const file = resolveLocal(folder, cssDir, url);
     return `url("${assetToDataUri(file, cssFile)}")`;
   });

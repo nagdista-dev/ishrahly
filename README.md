@@ -8,8 +8,7 @@ _Not another wall of text._
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<!-- TODO: hero.gif (Phase 4 golden decks + screenshots) -->
-![ishrahly hero](gallery/hero.gif)
+![ishrahly hero — navigating the LLM golden deck and opening a quiz](gallery/hero.gif)
 
 Turn any topic into a beautiful, interactive, full-screen lesson deck — one
 idea per slide, explanatory visuals, and a quiz after every teaching slide —
@@ -51,7 +50,7 @@ Three golden decks — three different design directions, deliberately:
 - [الخلايا الجذعية](gallery/decks/stem-cells-ar/) — Arabic RTL · editorial direction
 - [The 2008 crisis](gallery/decks/2008/) — English · paper/data direction
 
-_(Gallery links go live with the Phase 4 decks; the hero GIF above lands then too.)_
+Browse the [gallery](gallery/index.html) for screenshots, or open any deck above directly — each is a standalone `index.html`.
 
 ## Features
 

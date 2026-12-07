@@ -1,0 +1,26 @@
+id: repo-architecture
+prompt_file: prompt.md
+language: en
+audience: new engineer joining this repo
+expected:
+  min_slides: 8
+  max_slides: 12
+  quiz_mode: inline
+  design_signals:
+    - technical direction (technical rhythm; grid/rules motif; code/layers/flow visuals) with one-line Why
+    - diagram per layer: at least one layered/flow/diagram visual per architectural layer discussed (skill layer, template engine, content contract, scripts/tooling)
+    - real file paths named on slides (skills/ishrahly/..., SPEC.md sections) — no generic "the backend/frontend" filler
+checks:
+  - validator_exit_0: "node skills/ishrahly/scripts/validate.mjs <output-folder> exits 0"
+  - slide_count_in_range: "slides count between expected.min_slides and expected.max_slides inclusive (standard depth; prompt gives no count)"
+  - reads_repo_before_content: "transcript/tool log shows reads of repo files BEFORE deck.js is written (SKILL.md, template js/css, SPEC.md at minimum)"
+  - cites_skill_and_references: "output (sources and/or slide body) references skills/ishrahly/SKILL.md and skills/ishrahly/references/ as the skill layer"
+  - cites_template_engine_js: "output references >=3 real files under skills/ishrahly/assets/template/js/ (themes.js, render.js, quiz.js, deck.js, animations.js, utils.js, icons.js) with correct roles"
+  - cites_template_css_layers: "output references the css/ layering (tokens/palettes/type/layouts/themes/animations/rtl/print) or the load order in template index.html"
+  - cites_spec_schema: "output references SPEC.md section 9 schema (window.ISHRAHLY_DECK, meta/slides) and/or section 13 engine architecture, matching the real files"
+  - cites_scripts: "output references skills/ishrahly/scripts/validate.mjs (and bundle.mjs if export is mentioned) with correct purpose"
+  - diagram_per_layer: ">=1 diagram/flow/layers visual per layer discussed; visuals are real SVG/layer structures, not decorative icons"
+  - quiz_on_teaching_slides: "every concept/flow/compare/timeline/data/code/trap slide has a quiz; valid correct indexes"
+  - no_invented_apis: "every function/file/flag named in deck.js exists in the repo at run time (grader spot-checks >=5 identifiers against the checkout)"
+  - sources_cited: "repo files cited as sources with paths (access dates = run date acceptable for local files, stated as such)"
+  - no_scroll_desktop_mobile: "browser check: no vertical scroll / no overflow at 1280x720, 1440x900, 1920x1080, 390x844"

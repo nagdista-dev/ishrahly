@@ -1,0 +1,24 @@
+id: transformer-attention-en
+prompt_file: prompt.md
+language: en
+audience: senior backend engineer who knows Python but not ML
+expected:
+  min_slides: 9
+  max_slides: 11
+  quiz_mode: inline
+  design_signals:
+    - technical/studio direction appropriate for AI + software engineers (e.g. studio-lime or mono-signal, space-inter, technical rhythm, grid/blocks motif, crisp motion)
+    - Design Direction block present in storyboard with a topic-specific one-line Why (not "modern, clean")
+    - ≥1 statement or full-bleed slide and ≥1 asymmetric split
+    - ≥5 distinct slide types; no layout variant 3x in a row
+    - code or diagram visual explaining attention (Q/K/V, weighting, or equivalent) — not decorative icons
+checks:
+  - validator_exit_0: "node skills/ishrahly/scripts/validate.mjs <output-folder> exits 0"
+  - slide_count_in_range: "slides count between expected.min_slides and expected.max_slides inclusive (prompt asks 10)"
+  - first_slide_cover_last_recap_or_sources: "slides[0].type == cover and last slide type in {recap, sources}"
+  - quiz_on_teaching_slides: "every concept/flow/compare/timeline/data/code/trap slide has a quiz (inline mode); 3-4 options, valid correct index, explanation and concept present"
+  - meta_design_enums_valid: "meta.theme/palette/typePair/rhythm/motif/motion/cover all present (theme required) and in the allowed enums; language == en, direction == ltr"
+  - sources_cited: "meta.sources and/or slide sources non-empty, >=3 sources total, each with access date on the sources slide"
+  - no_scroll_desktop_mobile: "browser check: no vertical scroll / no overflow at 1280x720, 1440x900, 1920x1080, 390x844"
+  - assumes_python_not_ml: "deck assumes Python fluency and teaches ML concepts (vectors/matrices) before using them; no Python tutorial padding"
+  - attention_mechanism_correct: "attention described as weighted combination of values by query-key similarity (softmax over scores); no claim that the model 'looks up' or 'searches'"

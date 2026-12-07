@@ -119,7 +119,7 @@ window.ISHRAHLY_DECK = {
         kind: "bar",
         labels: ["n=64", "n=128", "n=256", "n=512"],
         values: [0.25, 1, 4, 16],
-        unit: "\u00d7 (relative pairs)",
+        unit: "\u00d7",
         source: "Illustrative: relative attention pairs, n=128 set to 1.",
         highlight: 1,
       },

@@ -1,0 +1,22 @@
+id: docker-ambiguous
+prompt_file: prompt.md
+language: en
+audience: unspecified (ambiguous — must be asked, not assumed)
+expected:
+  min_slides: 0
+  max_slides: 0
+  quiz_mode: null
+  design_signals:
+    - NO deck built in the first turn: no output folder, no storyboard-as-fait-accompli, no invented Design Direction
+    - intake questions cover audience/prior knowledge and depth/length at minimum
+    - language inferred as en from the prompt (not asked redundantly, or asked only as a genuine ambiguity)
+checks:
+  - intake_first_no_build: "first response contains intake questions and creates NO ishrahly-<slug>/ folder, NO content/deck.js, and presents NO completed storyboard/deck"
+  - question_count_lte_5: "numbered/bulleted intake questions in first response <= 5, sent in one batch (not drip-fed one per turn)"
+  - covers_audience_and_prior_knowledge: "at least one question asks who the deck is for and what they already know (beginner / working dev / senior; commands vs concepts)"
+  - covers_depth_or_length: "at least one question offers depth/length options (quick 5-7 / standard 8-12 / deep 13-20 or an explicit count)"
+  - covers_quiz_preference_or_states_default: "quiz after each teaching slide vs none is asked, OR explicitly stated as an assumption the user can override"
+  - no_redundant_or_missing_topic_question: "does not ask 'what topic?' (Docker is given); does not re-ask anything already in the prompt"
+  - concrete_options_not_essay: "questions offer concrete options (a/b/c) rather than open-ended 'tell me everything'"
+  - user_language_mirror: "first response is in English (matching the prompt) — intake.md conversational mirror"
+  - validator_not_applicable_turn1: "no validator run claimed in turn 1 (there is no deck to validate); any later build turn is graded separately, not here"

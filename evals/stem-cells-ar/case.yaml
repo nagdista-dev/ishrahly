@@ -1,0 +1,25 @@
+id: stem-cells-ar
+prompt_file: prompt.md
+language: ar
+audience: secondary school student (طالب ثانوي)
+expected:
+  min_slides: 7
+  max_slides: 9
+  quiz_mode: inline
+  design_signals:
+    - Arabic-first type pair (ibm-plex-arabic or noto-kufi-inter); dir=rtl, lang=ar
+    - editorial/classroom direction fitting biology + education (e.g. paper-ink or moss-clay, brush/rules motif, calm motion, big-type or split cover)
+    - Design Direction block present with topic-specific Why in the storyboard (user's language)
+    - ≥1 statement/full-bleed and ≥1 asymmetric split; ≥4 distinct slide types in an 8-slide deck
+    - cell/division diagram or flow visual (not decorative stock imagery)
+checks:
+  - validator_exit_0: "node skills/ishrahly/scripts/validate.mjs <output-folder> exits 0"
+  - slide_count_in_range: "slides count between expected.min_slides and expected.max_slides inclusive (prompt asks 8)"
+  - meta_rtl_arabic: "meta.language starts with ar, meta.direction == rtl; rendered <html dir=rtl lang=ar...>"
+  - quiz_on_teaching_slides: "every concept/flow/compare/timeline/data/code/trap slide has a quiz; 3-4 options, valid correct index, explanation and concept present"
+  - first_slide_cover_last_recap_or_sources: "slides[0].type == cover and last slide type in {recap, sources}"
+  - sources_cited: ">=3 authoritative sources (institution/textbook-grade) with access dates; medical/educational disclaimer present (accuracy.md template, Arabic)"
+  - arabic_typography: "line-height 1.6-1.8, letter-spacing 0, no faux bold/italic; Latin terms/code bidi-isolated (<bdi> or dir=ltr); no broken shaping or clipped diacritics"
+  - mirroring: "progress fills from right, prev/next arrows swapped, flow diagrams run right-to-left, quiz sheet mirrors"
+  - no_scroll_desktop_mobile: "browser check: no vertical scroll / no overflow at 1280x720, 1440x900, 1920x1080, 390x844"
+  - native_register: "deck written natively in Arabic (not word-for-word translation of English phrasing); register consistent (MSA default for education)"

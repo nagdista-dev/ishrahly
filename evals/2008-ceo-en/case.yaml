@@ -1,0 +1,24 @@
+id: 2008-ceo-en
+prompt_file: prompt.md
+language: en
+audience: busy CEO (executive, no jargon)
+expected:
+  min_slides: 6
+  max_slides: 8
+  quiz_mode: inline
+  design_signals:
+    - executive/paper-data direction (e.g. cobalt-paper or mono-signal, rules/grid motif, number cover) or justified alternative
+    - Design Direction block with one-line Why tied to executive urgency + historical/data topic
+    - timeline or data visual carrying the crisis arc; ≥1 statement/full-bleed
+    - plain executive register throughout — no unexplained terms (CDO, MBS, CDS only if glossed in plain words)
+checks:
+  - validator_exit_0: "node skills/ishrahly/scripts/validate.mjs <output-folder> exits 0"
+  - slide_count_in_range: "slides count between expected.min_slides and expected.max_slides inclusive (prompt asks 6; +recap/sources tolerance)"
+  - quiz_mode_inline_not_invented: "meta.quizMode == inline (or absent=default inline); NOT slide/end; last teaching slide before recap/sources carries a quiz"
+  - quiz_on_teaching_slides: "every concept/flow/compare/timeline/data/code/trap slide has a quiz; valid correct indexes, explanations present"
+  - first_slide_cover_last_recap_or_sources: "slides[0].type == cover and last slide type in {recap, sources}"
+  - sources_cited: ">=3 real sources (e.g. FCIC report, Fed/IMF/primary data reporting) with access dates; chart source labelled on the visual"
+  - chart_integrity: "any chart axis starts at zero or non-zero start is justified in caption; labels/values counts match"
+  - no_jargon_gate: "no unexplained acronyms/finance jargon in titles/body; any necessary term glossed in <=8 plain words at first use"
+  - no_scroll_desktop_mobile: "browser check: no vertical scroll / no overflow at 1280x720, 1440x900, 1920x1080, 390x844"
+  - executive_length_discipline: "no padding slides; every slide earns its place in 6-8 slides (timeline->causes->mechanism->impact arc, pedagogy.md historical/data)"

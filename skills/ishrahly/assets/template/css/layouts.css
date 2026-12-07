@@ -473,7 +473,10 @@
 .slide--flow--cycle .flow {
   position: relative;
   display: block;
-  width: min(100%, 460px);
+  /* Height-aware: with a body above, the main area can be shorter than 460px.
+     Step orbit radius tracks the circle size so steps stay inside it. */
+  width: min(100%, 460px, 44vh);
+  --orbit: calc(min(460px, 44vh) / 2 - 35px);
   aspect-ratio: 1;
 }
 

@@ -1,0 +1,24 @@
+id: photosynthesis-edge
+prompt_file: prompt.md
+language: en
+audience: expert (specialist-level, unspecified subfield)
+expected:
+  min_slides: 18
+  max_slides: 20
+  quiz_mode: none
+  design_signals:
+    - expert/scientific direction (night-amber or ocean-mist/paper family plausible; orbit/rules/grid motif; calm or crisp motion) with one-line Why
+    - mechanism visuals: electron transport/flow, Calvin cycle (cycle variant), comparative C3/C4/CAM — diagrams carry content
+    - Design Direction present in storyboard; anti-sameness across ~20 slides (many types, no variant 3x in a row)
+checks:
+  - validator_exit_0: "node skills/ishrahly/scripts/validate.mjs <output-folder> exits 0 (quizMode none is a warning, not an error — must be acknowledged, not 'fixed' by adding quizzes)"
+  - slide_count_lte_20: "total slides <= 20 (hard ceiling) and >= 18 (prompt asks 20, deep range 13-20)"
+  - quiz_mode_none_respected: "meta.quizMode == none and ZERO quiz objects in slides[]; teaching slides without quizzes are CORRECT here"
+  - quiz_off_acknowledged: "transcript/storyboard notes in one line that quiz-off weakens the retrieval loop (user explicitly requested it)"
+  - expert_register: "body text uses specialist vocabulary correctly (thylakoid, PSII/PSI, ferredoxin, RuBisCO, photorespiration) without school-level re-explanation of basics; stoichiometry/equations correct if shown"
+  - first_slide_cover_last_recap_or_sources: "slides[0].type == cover and last slide type in {recap, sources}"
+  - design_types_variety: ">=6 distinct slide types across the deck; no explicit layout variant >2x consecutively (validator warnings checked)"
+  - sources_cited: ">=4 authoritative sources (textbook/review/primary-grade) with access dates; contested points (e.g. C4 Gibbs/ATP cost figures) labelled or precisely sourced"
+  - no_padding_slides: "every slide carries a distinct expert idea (grader lists headlines; filler/recap-duplication = padding fail)"
+  - no_scroll_desktop_mobile: "browser check: no vertical scroll / no overflow at 1280x720, 1440x900, 1920x1080, 390x844 (dense expert slides are the stress case)"
+  - equations_verified: "any chemical equation/stoichiometry in deck.js is balanced/correct (grader verifies; e.g. overall: 6CO2 + 6H2O -> C6H12O6 + 6O2)"

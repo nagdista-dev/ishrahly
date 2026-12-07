@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ishrahly — lesson decks you can open, edit, and share</title>
+  <meta name="description" content="Self-contained, no-scroll interactive lesson decks with a quiz after every teaching slide — in any language and either direction. Three golden decks: LLMs in English, stem cells in Arabic, and the 2008 crisis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFDF8;
+      --text: #1A1815;
+      --muted: #5F584E;
+      --border: #D9D1C3;
+      --accent: #A8431F;
+      --accent-2: #4F6038;
+      --radius: 14px;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    ::selection { background: var(--accent); color: #FFFDF8; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* ---------- Header ---------- */
+
+    .site-header {
+      padding: 3.5rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark .ar-name {
+      font-family: var(--font-arabic);
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--accent-2);
+      letter-spacing: 0;
+    }
+
+    .tagline {
+      margin: 1rem 0 0;
+      max-width: 42rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .tagline strong { color: var(--text); font-weight: 600; }
+
+    .install {
+      margin-top: 1.75rem;
+      max-width: 34rem;
+    }
+
+    .install__label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .install__cmd {
+      margin: 0;
+      padding: 0.9rem 1.15rem;
+      background: #1A1815;
+      color: #F2EFE9;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* ---------- Deck cards ---------- */
+
+    .decks {
+      padding: 2.75rem 0 3rem;
+    }
+
+    .decks__title {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .decks__intro {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      max-width: 44rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .card {
+      --card-bg: var(--surface);
+      --card-fg: var(--text);
+      --card-muted: var(--muted);
+      --card-accent: var(--accent);
+      --card-border: var(--border);
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      color: var(--card-fg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(26, 24, 21, 0.14);
+    }
+
+    /* Each card borrows its deck's own palette. */
+    .card--llm {
+      --card-bg: #111214;
+      --card-fg: #F2EFE9;
+      --card-muted: #A7ABB4;
+      --card-accent: #C6F24E;
+      --card-border: #2E323A;
+    }
+
+    .card--stem {
+      --card-bg: #F4F1EA;
+      --card-fg: #1E241C;
+      --card-muted: #5C6657;
+      --card-accent: #356046;
+      --card-border: #D5D0C3;
+    }
+
+    .card--crisis {
+      --card-bg: #FCFCFA;
+      --card-fg: #1B1B1B;
+      --card-muted: #5C5C5C;
+      --card-accent: #1A44B8;
+      --card-border: #DCDCDC;
+    }
+
+    .shot {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 16 / 9;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      overflow: hidden;
+    }
+
+    .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--card-accent);
+    }
+
+    .shot-fallback[lang="ar"] { font-family: var(--font-arabic); }
+
+    .card.is-img-missing .shot img { display: none; }
+
+    .card__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+      padding: 1.35rem 1.4rem 1.5rem;
+    }
+
+    .card__topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--card-accent);
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      white-space: nowrap;
+    }
+
+    .counts {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--card-muted);
+      white-space: nowrap;
+    }
+
+    .card__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .card__title .ar-title {
+      font-family: var(--font-arabic);
+      font-size: 1.08em;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    .card__gloss {
+      margin: -0.35rem 0 0;
+      font-size: 0.85rem;
+      color: var(--card-muted);
+    }
+
+    .card__desc {
+      margin: 0;
+      color: var(--card-muted);
+    }
+
+    .card__direction {
+      margin: 0;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.7;
+      color: var(--card-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .card__direction b {
+      color: var(--card-accent);
+      font-weight: 600;
+    }
+
+    .open-link {
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    .open-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      text-decoration: none;
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 1px;
+    }
+
+    .open-link a:hover { opacity: 0.8; }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p { margin: 0; }
+
+    .site-footer .credit-ar { font-family: var(--font-arabic); }
+
+    @media (max-width: 640px) {
+      .site-header { padding: 2.25rem 0 1.75rem; }
+      .decks { padding: 2rem 0 2.25rem; }
+      .card__title { font-size: 1.28rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="wordmark">
+        <span>ishrahly</span>
+        <span class="ar-name" lang="ar" dir="rtl">اشرحلي</span>
+      </h1>
+      <p class="tagline">
+        <strong>Turn any topic into a beautiful, interactive lesson deck.</strong>
+        One idea per slide, no scrolling, a check after every teaching slide —
+        self-contained HTML you can open offline, edit in one file, print, or
+        export as a single file. In any language, in either direction.
+      </p>
+      <div class="install">
+        <span class="install__label">Install the skill</span>
+        <pre class="install__cmd"><code>npx skills add &lt;owner&gt;/ishrahly</code></pre>
+      </div>
+    </div>
+  </header>
+
+  <main class="decks wrap">
+    <h2 class="decks__title">Three golden decks</h2>
+    <p class="decks__intro">
+      The same engine, three different art directions — dark technical, paper
+      data, and calm Arabic editorial. Open one, flip through it, take a quiz.
+    </p>
+
+    <div class="grid">
+      <article class="card card--llm">
+        <figure class="shot">
+          <span class="shot-fallback" aria-hidden="true">How LLMs Actually Work</span>
+          <img src="screenshots/llm-cover.png" alt="Cover slide of the “How LLMs Actually Work” deck: dark background with lime-green type" width="960" height="540">
+        </figure>
+        <div class="card__body">
+          <div class="card__topline">
+            <span class="chip">English · AI</span>
+            <span class="counts">12 slides · 9 quizzes</span>
+          </div>
+          <h3 class="card__title">How LLMs Actually Work</h3>
+          <p class="card__desc">From tokens to answers, without the hype.</p>
+          <p class="card__direction">
+            <b>Design direction</b><br>
+            studio · studio-lime · space-inter · technical · grid · crisp · split
+          </p>
+          <p class="open-link"><a href="decks/llm/index.html">Open deck →</a></p>
+        </div>
+      </article>
+
+      <article class="card card--stem">
+        <figure class="shot">
+          <span class="shot-fallback" lang="ar" dir="rtl" aria-hidden="true">كيف تعمل الخلايا الجذعية؟</span>
+          <img src="screenshots/stem-cover.png" alt="Cover slide of the Arabic stem cells deck (كيف تعمل الخلايا الجذعية؟) in a calm editorial layout" width="960" height="540">
+        </figure>
+        <div class="card__body">
+          <div class="card__topline">
+            <span class="chip" lang="ar" dir="rtl">العربية · RTL</span>
+            <span class="counts">10 slides · 7 quizzes</span>
+          </div>
+          <h3 class="card__title"><span class="ar-title" lang="ar" dir="rtl">كيف تعمل الخلايا الجذعية؟</span></h3>
+          <p class="card__gloss">How stem cells work — in Arabic, right to left.</p>
+          <p class="card__desc">How stem cells renew themselves, take on a specialty, and where therapy hype outruns the evidence.</p>
+          <p class="card__direction">
+            <b>Design direction</b><br>
+            editorial · moss-clay · ibm-plex-arabic · editorial · brush · calm · big-type
+          </p>
+          <p class="open-link"><a href="decks/stem-cells-ar/index.html">Open deck →</a></p>
+        </div>
+      </article>
+
+      <article class="card card--crisis">
+        <figure class="shot">
+          <span class="shot-fallback" aria-hidden="true">The 2008 Crisis, in Eight Slides</span>
+          <img src="screenshots/crisis-cover.png" alt="Cover slide of “The 2008 Crisis, in Eight Slides”: big-number cobalt-on-paper layout" width="960" height="540">
+        </figure>
+        <div class="card__body">
+          <div class="card__topline">
+            <span class="chip">English · Data</span>
+            <span class="counts">9 slides · 6 quizzes</span>
+          </div>
+          <h3 class="card__title">The 2008 Crisis, in Eight Slides</h3>
+          <p class="card__desc">Bad loans, safe labels, borrowed money — and who paid.</p>
+          <p class="card__direction">
+            <b>Design direction</b><br>
+            paper · cobalt-paper · fraunces-inter · technical · rules · crisp · number
+          </p>
+          <p class="open-link"><a href="decks/2008/index.html">Open deck →</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Made with <strong>ishrahly</strong>
+        (<span class="credit-ar" lang="ar" dir="rtl">اشرحلي</span>) ·
+        Released under the MIT License ·
+        Every deck above is a single folder: open <code>index.html</code>, edit <code>content/deck.js</code>, done.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Screenshots are captured separately; until they land, show the styled
+    // fallback behind each card instead of a broken-image icon.
+    document.querySelectorAll(".card .shot img").forEach(function (img) {
+      function markMissing() {
+        var card = img.closest(".card");
+        if (card) card.classList.add("is-img-missing");
+      }
+      if (img.complete && img.naturalWidth === 0) markMissing();
+      img.addEventListener("error", markMissing);
+    });
+  </script>
+</body>
+</html>

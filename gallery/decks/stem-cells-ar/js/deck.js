@@ -365,6 +365,7 @@
       slideEl.classList.toggle("is-active", active);
       slideEl.setAttribute("aria-hidden", active ? "false" : "true");
       if ("inert" in slideEl) slideEl.inert = !active;
+      else setSlideTabbable(slideEl, active);
     });
 
     updateChrome();
@@ -395,6 +396,26 @@
 
   function next() { goTo(state.index + 1); }
   function prev() { goTo(state.index - 1); }
+
+  /* Fallback for browsers without `inert` (Safari < 16.4): aria-hidden alone
+     still lets keyboard focus reach offscreen slides, so park their
+     focusables at tabindex=-1 (original values stashed in data-ish-tab). */
+  function setSlideTabbable(slideEl, active) {
+    var focusables = slideEl.querySelectorAll("button, a[href], input, select, textarea, [tabindex]");
+    Array.prototype.forEach.call(focusables, function (el) {
+      if (active) {
+        if (el.hasAttribute("data-ish-tab")) {
+          var orig = el.getAttribute("data-ish-tab");
+          if (orig === "") el.removeAttribute("tabindex");
+          else el.setAttribute("tabindex", orig);
+          el.removeAttribute("data-ish-tab");
+        }
+      } else if (!el.hasAttribute("data-ish-tab")) {
+        el.setAttribute("data-ish-tab", el.getAttribute("tabindex") || "");
+        el.setAttribute("tabindex", "-1");
+      }
+    });
+  }
 
   /* ---------- hash routing ---------- */
 
@@ -446,6 +467,15 @@
     var backKey = rtl ? "ArrowRight" : "ArrowLeft";
     var key = e.key;
 
+    // While an overlay is open, only its toggle keys act; arrows/Space must
+    // not navigate the deck behind the overlay.
+    var overlayOpen = document.querySelector(".help.is-open, .overview.is-open");
+    if (overlayOpen && key !== "?" && key !== "o" && key !== "O") return;
+
+    // Space activates a focused button/link natively; it must not double as
+    // "next slide" (that also sent Space on the *prev* button forwards).
+    var interactiveTarget = e.target && e.target.closest ? e.target.closest("button, a[href]") : null;
+
     if (key === "?") {
       toggleHelp();
       e.preventDefault();
@@ -455,10 +485,10 @@
     } else if (key === "f" || key === "F") {
       toggleFullscreen();
       e.preventDefault();
-    } else if (key === forwardKey || key === "PageDown" || (key === " " && !e.shiftKey)) {
+    } else if (key === forwardKey || key === "PageDown" || (key === " " && !e.shiftKey && !interactiveTarget)) {
       next();
       e.preventDefault();
-    } else if (key === backKey || key === "PageUp" || (key === " " && e.shiftKey)) {
+    } else if (key === backKey || key === "PageUp" || (key === " " && e.shiftKey && !interactiveTarget)) {
       prev();
       e.preventDefault();
     } else if (key === "Home") {

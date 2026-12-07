@@ -161,3 +161,45 @@ test("script tag in html is an error", () => {
   const result = validateDeck(deck);
   assert.ok(result.errors.some((e) => /<script/.test(e)), result.errors.join("; "));
 });
+
+test("slash-separated handler attribute is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].html = '<img src="x"/onerror=alert(1)>';
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /on\*=/ .test(e) || /forbidden markup/.test(e)), result.errors.join("; "));
+});
+
+test("entity-obfuscated javascript scheme is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].html = '<a href="&#106;avascript:alert(1)">x</a>';
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /dangerous URL scheme|forbidden markup/.test(e)), result.errors.join("; "));
+});
+
+test("blocked form element in markup is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].visual = { type: "diagram", markup: '<form action="https://x.example"><input></form>' };
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /blocked element|forbidden markup/.test(e)), result.errors.join("; "));
+});
+
+test("non-kebab slide id is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].id = "Bad_ID";
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /kebab-case/.test(e)), result.errors.join("; "));
+});
+
+test("non-http source scheme is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides.push({ id: "sources", type: "sources", title: "Sources", sources: ["javascript:alert(1)", "https://example.com/a", "https://example.com/b"] });
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /non-http/.test(e)), result.errors.join("; "));
+});
+
+test("remote media in markup warns", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].html = '<img src="https://example.com/pic.png" alt="x">';
+  const result = validateDeck(deck);
+  assert.ok(result.warnings.some((w) => /remote media/.test(w)), result.warnings.join("; "));
+});

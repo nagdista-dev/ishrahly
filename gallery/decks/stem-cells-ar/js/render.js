@@ -276,8 +276,71 @@ window.Ishrahly = window.Ishrahly || {};
   }
 
   function safeHref(url) {
-    var s = String(url || "");
+    var s = String(url || "").trim();
     return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  /* ---------- trusted-markup sanitizer (defense in depth) ----------
+     slide.html and visual.markup are inserted via innerHTML. The validator
+     (scripts/validate.mjs) denylists literal tokens, but entity/tab-obfuscated
+     schemes and slash-separated event attributes slip past substring scans,
+     so the renderer strips dangerous nodes/attributes itself. This runs
+     while the subtree is still detached from the document (slides are built
+     detached and appended afterwards), i.e. before load/SMIL/toggle events
+     can fire. It is NOT a general HTML sanitizer: https links and inline
+     styles from authored content remain, by design. */
+  var BLOCKED_MARKUP_TAGS = {
+    script: 1, iframe: 1, object: 1, embed: 1, form: 1, base: 1,
+    meta: 1, link: 1, frame: 1, frameset: 1, applet: 1, style: 1
+  };
+  var URL_MARKUP_ATTRS = {
+    href: 1, src: 1, srcset: 1, action: 1, formaction: 1, poster: 1, cite: 1,
+    data: 1, background: 1, longdesc: 1, dynsrc: 1, lowsrc: 1, "xlink:href": 1
+  };
+
+  function sanitizeMarkup(root) {
+    if (!root || typeof root.querySelectorAll !== "function") return root;
+    var nodes = root.querySelectorAll("*");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var tag = String(node.localName || node.tagName || "").toLowerCase();
+      if (BLOCKED_MARKUP_TAGS[tag]) {
+        if (node.parentNode) node.parentNode.removeChild(node);
+        return;
+      }
+      // SMIL rewriting href can smuggle a javascript: URL past attribute checks.
+      if ((tag === "animate" || tag === "set" || tag === "animatetransform" || tag === "animatemotion") &&
+          typeof node.getAttribute === "function") {
+        var target = String(node.getAttribute("attributeName") || "").toLowerCase();
+        if (target === "href" || target === "xlink:href") {
+          if (node.parentNode) node.parentNode.removeChild(node);
+          return;
+        }
+      }
+      if (typeof node.getAttributeNames !== "function") return;
+      node.getAttributeNames().forEach(function (name) {
+        var lower = String(name).toLowerCase();
+        if (lower.indexOf("on") === 0 || lower === "srcdoc" || lower === "ping") {
+          node.removeAttribute(name);
+          return;
+        }
+        if (URL_MARKUP_ATTRS[lower]) {
+          var raw = String(node.getAttribute(name) || "");
+          // Browsers strip tab/LF/CR anywhere in URLs and entity-decode the
+          // attribute before scheme parsing; mirror that before testing.
+          var normalized = raw.replace(/[\u0000-\u0020\u007f]/g, "").toLowerCase();
+          if (/^(javascript|vbscript|livescript|mocha):/.test(normalized)) {
+            node.removeAttribute(name);
+          } else if (normalized.indexOf("data:") === 0 &&
+                     !/^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/.test(normalized)) {
+            node.removeAttribute(name);
+          }
+        } else if (lower === "style") {
+          var styleVal = String(node.getAttribute(name) || "");
+          if (/(javascript:|expression\s*\()/i.test(styleVal)) node.removeAttribute(name);
+        }
+      });
+    });
+    return root;
   }
 
   function sourceEntryText(entry) {
@@ -287,19 +350,10 @@ window.Ishrahly = window.Ishrahly || {};
     return String(entry);
   }
 
-  function setVizLabel(viz, visual, context, kinds) {
-    // role="img" + aria-label on the viz container when meaningful.
-    // Code keeps readable text (no role); charts label the <svg> instead.
-    if (!kinds || kinds.indexOf(visual && visual.type) === -1) return;
-    var slide = context && context.slide;
-    var label = (visual && (visual.ariaLabel)) ||
-      (context && context.ariaLabel) ||
-      (slide && (slide.ariaLabel || slide.title)) || "";
-    if (label) {
-      viz.setAttribute("role", "img");
-      viz.setAttribute("aria-label", String(label));
-    }
-  }
+  /* Text visuals (flow/layers/compare/timeline/trap) deliberately get NO
+     role="img": their steps/labels are real text that assistive tech should
+     read, matching tests/layouts-test.html. Only charts collapse to an
+     image role, on the <svg>, with values spelled into its aria-label. */
 
   /* ---------- visual builders ---------- */
 
@@ -320,7 +374,6 @@ window.Ishrahly = window.Ishrahly || {};
       ol.appendChild(li);
     });
     viz.appendChild(ol);
-    setVizLabel(viz, visual, context, ["flow"]);
     return viz;
   }
 
@@ -334,7 +387,6 @@ window.Ishrahly = window.Ishrahly || {};
       ul.appendChild(el("li", { class: "layers__item" }, children));
     });
     viz.appendChild(ul);
-    setVizLabel(viz, visual, context, ["layers"]);
     return viz;
   }
 
@@ -363,7 +415,6 @@ window.Ishrahly = window.Ishrahly || {};
       wrap.appendChild(crit);
     }
     viz.appendChild(wrap);
-    setVizLabel(viz, visual, context, ["compare"]);
     return viz;
   }
 
@@ -381,7 +432,6 @@ window.Ishrahly = window.Ishrahly || {};
       ol.appendChild(el("li", { class: "timeline__item" }, children));
     });
     viz.appendChild(ol);
-    setVizLabel(viz, visual, context, ["timeline"]);
     return viz;
   }
 
@@ -396,10 +446,15 @@ window.Ishrahly = window.Ishrahly || {};
 
     var chartDiv = el("div", { class: "chart" });
     var svg = svgEl("svg", { viewBox: "0 0 " + CHART_W + " " + CHART_H });
-    var labelText = visual.ariaLabel ||
+    var explicitLabel = visual.ariaLabel ||
       (context && context.ariaLabel) ||
-      (slide && (slide.ariaLabel || slide.title)) ||
-      ((kind === "line" ? "Line chart: " : "Bar chart: ") + labels.map(String).join(", ") + (unit ? " (" + unit + ")" : ""));
+      (slide && slide.ariaLabel);
+    var labelText = explicitLabel ||
+      ((slide && slide.title ? String(slide.title) + ". " : "") +
+        (kind === "line" ? "Line chart: " : "Bar chart: ") +
+        labels.map(function (l, i) {
+          return String(l) + " " + (values[i] == null ? "" : formatChartValue(values[i], meta, unit));
+        }).join(", "));
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", String(labelText));
 
@@ -495,6 +550,7 @@ window.Ishrahly = window.Ishrahly || {};
     var viz = el("div", { class: "viz viz--diagram" });
     var d = el("div", { class: "diagram" });
     d.innerHTML = String(visual.markup || "");
+    sanitizeMarkup(d);
     viz.appendChild(d);
     return viz;
   }
@@ -526,7 +582,6 @@ window.Ishrahly = window.Ishrahly || {};
     wrap.appendChild(mythCol);
     wrap.appendChild(factCol);
     viz.appendChild(wrap);
-    setVizLabel(viz, visual, context, ["trap"]);
     return viz;
   }
 
@@ -754,6 +809,7 @@ window.Ishrahly = window.Ishrahly || {};
     if (hasHtml) {
       var htmlMain = el("div", { class: "slide__main" });
       htmlMain.innerHTML = slide.html;
+      sanitizeMarkup(htmlMain);
       section.appendChild(htmlMain);
     } else if (showBody || visualEl) {
       if (isFullBleed && visualEl && !showBody) {

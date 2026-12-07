@@ -142,7 +142,7 @@ Copied from `PLAN.md` §2. The executor does not reopen them.
 | ID | Requirement | Target |
 |---|---|---|
 | NFR-1 | Performance | First render < 1s locally; slide transition 60fps on a 2020 laptop |
-| NFR-2 | Size | Engine JS < 30KB minified; CSS < 30KB minified; fonts < 1.5MB if bundled |
+| NFR-2 | Size | Engine JS ≤ 70KB minified (≈21KB gzip); CSS ≤ 45KB minified (≈11KB gzip); fonts < 1.5MB if bundled. Revised 2026-12-07 — see `DECISIONS.md`. |
 | NFR-3 | Compatibility | Chrome/Edge 100+, Firefox 100+, Safari 15.4+ |
 | NFR-4 | Accessibility | WCAG 2.2 AA; full keyboard; reduced motion |
 | NFR-5 | Offline | Works from `file://` with no network except optional fonts |
@@ -379,6 +379,7 @@ type Visual =
   | { type: "quote"; text: string; attribution?: string }
   | { type: "stat"; value: string; label: string; detail?: string }
   | { type: "diagram"; markup: string }
+  | { type: "trap"; myth: string; fact: string; mythLabel?: string; factLabel?: string }
   | { type: "none" };
 
 interface CompareSide {

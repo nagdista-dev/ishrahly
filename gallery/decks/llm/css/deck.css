@@ -319,11 +319,13 @@
 
 .quiz-option.is-correct {
   border-color: var(--success);
+  background: rgba(47, 107, 62, 0.12);
   background: color-mix(in srgb, var(--success) 12%, transparent);
 }
 
 .quiz-option.is-wrong {
   border-color: var(--danger);
+  background: rgba(166, 47, 34, 0.12);
   background: color-mix(in srgb, var(--danger) 12%, transparent);
 }
 

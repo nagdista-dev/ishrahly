@@ -182,7 +182,7 @@ window.ISHRAHLY_DECK = {
       eyebrow: "Sources",
       title: "Where this came from",
       sources: [
-        "Financial Crisis Inquiry Commission (2011), The Financial Crisis Inquiry Report — https://www.govinfo.gov/app/details/GPO-FCIC",
+        "FCIC (2011), The Financial Crisis Inquiry Report — https://www.govinfo.gov/app/details/GPO-FCIC",
         "Federal Reserve, History of the crisis — https://www.federalreserve.gov/",
         "IMF, Global Financial Stability Report (2009) — https://www.imf.org/en/Publications/GFSR",
         "US Bureau of Labor Statistics, Current Population Survey — https://www.bls.gov/cps/",

@@ -940,6 +940,7 @@
 }
 
 .code__line.is-highlight {
+  background: rgba(128, 128, 128, 0.14);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   box-shadow: inset 3px 0 0 var(--accent);
 }
@@ -978,6 +979,7 @@
 }
 
 .slide--code--annotated .code__line.is-highlight {
+  background: rgba(128, 128, 128, 0.18);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 

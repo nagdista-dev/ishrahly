@@ -30,6 +30,7 @@ window.Ishrahly = window.Ishrahly || {};
   };
 
   function svgFor(name, size) {
+    if (!Object.prototype.hasOwnProperty.call(PATHS, name)) return "";
     var inner = PATHS[name];
     if (!inner) return "";
     var s = size == null ? 24 : size;
@@ -41,7 +42,7 @@ window.Ishrahly = window.Ishrahly || {};
 
   window.Ishrahly.icons = icons;
   window.Ishrahly.icon = function (name, size) {
-    if (!name || !PATHS[name]) return "";
+    if (!name || !Object.prototype.hasOwnProperty.call(PATHS, name)) return "";
     if (size == null || Number(size) === 24) return icons[name];
     return svgFor(name, size);
   };

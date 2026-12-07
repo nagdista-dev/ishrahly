@@ -134,14 +134,61 @@ function slideLabel(slide, index) {
     : `slide at index ${index}`;
 }
 
+const HANDLER_RE = /(?:^|[\s/])on\w+\s*=/i;
+const BLOCKED_TAG_RE = /<(script|iframe|object|embed|form|base|meta|link|frame|frameset|applet|style)[\s/>]/i;
+const DANGEROUS_SCHEME_RE = /^(javascript|vbscript|livescript|mocha):/;
+const DATA_IMAGE_RE = /^data:image\/(png|jpe?g|gif|webp|svg\+xml)[;,]/;
+const ATTR_VALUE_RE =
+  /\b(href|src|xlink:href|action|formaction|poster|cite|data|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+
+function decodeEntities(s) {
+  const named = {
+    tab: "\t", Tab: "\t", newline: "\n", NewLine: "\n", colon: ":", sol: "/", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'",
+  };
+  return s.replace(/&(#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (m, e) => {
+    if (e[0] === "#") {
+      const cp = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      try {
+        return String.fromCodePoint(cp);
+      } catch {
+        return m;
+      }
+    }
+    return named[e] ?? m;
+  });
+}
+
+function normalizedSchemeValue(v) {
+  return decodeEntities(v).replace(/[\u0000-\u0020\u007F]/g, "").toLowerCase();
+}
+
+const REMOTE_MEDIA_RE = /\b(src|srcset|poster)\s*=\s*(?:"(https?:\/\/[^"]*|\/\/[^"]*)"|'(https?:\/\/[^']*|\/\/[^']*)')/i;
+
+function hasRemoteMedia(markup) {
+  return REMOTE_MEDIA_RE.test(markup);
+}
+
+// Parity with render.js sanitizeMarkup(): catch what the substring denylist missed
+// (slash-separated handlers, entity-obfuscated schemes, blocked elements/attrs).
 function forbiddenTokens(markup) {
   const found = [];
   const lower = markup.toLowerCase();
   for (const needle of ["<script", "<iframe", "<object", "<embed", "javascript:"]) {
     if (lower.includes(needle)) found.push(needle);
   }
-  if (/\son\w+\s*=/i.test(markup)) found.push("on*= attribute");
-  return found;
+  if (HANDLER_RE.test(markup)) found.push("on*= attribute");
+  if (BLOCKED_TAG_RE.test(markup)) found.push("blocked element");
+  if (/\bping\s*=/i.test(markup)) found.push("ping attribute");
+  if (/\bsrcdoc\s*=/i.test(markup)) found.push("srcdoc attribute");
+  if (/attributeName\s*=\s*["']?(?:xlink:)?href/i.test(markup)) found.push("SMIL href rewrite");
+  ATTR_VALUE_RE.lastIndex = 0;
+  let m;
+  while ((m = ATTR_VALUE_RE.exec(markup)) !== null) {
+    const v = normalizedSchemeValue(m[2] ?? m[3] ?? m[4] ?? "");
+    if (DANGEROUS_SCHEME_RE.test(v)) found.push("dangerous URL scheme");
+    else if (v.startsWith("data:") && !DATA_IMAGE_RE.test(v)) found.push("non-image data: URL");
+  }
+  return [...new Set(found)];
 }
 
 export function validateDeck(deckInput) {
@@ -210,6 +257,9 @@ export function validateDeck(deckInput) {
     const label = slideLabel(slide, index);
 
     if (hasValue(slide.id)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slide.id)) {
+        errors.push(`${label}: slide id "${slide.id}" is not kebab-case`);
+      }
       if (seenIds.has(slide.id)) {
         errors.push(`duplicate slide id "${slide.id}"`);
       } else {
@@ -241,6 +291,9 @@ export function validateDeck(deckInput) {
       if (found.length > 0) {
         errors.push(`${label}: html contains forbidden markup (${found.join(", ")})`);
       }
+      if (hasRemoteMedia(slide.html)) {
+        warnings.push(`${label}: html references remote media (offline decks need local assets)`);
+      }
     }
 
     const visual = slide.visual;
@@ -252,6 +305,9 @@ export function validateDeck(deckInput) {
           const found = forbiddenTokens(visual.markup);
           if (found.length > 0) {
             errors.push(`${label}: visual.markup contains forbidden markup (${found.join(", ")})`);
+          }
+          if (hasRemoteMedia(visual.markup)) {
+            warnings.push(`${label}: visual.markup references remote media (offline decks need local assets)`);
           }
         }
         if (visual.type === "chart") {
@@ -351,6 +407,32 @@ export function validateDeck(deckInput) {
       const count = Array.isArray(slide.sources) ? slide.sources.length : 0;
       if (count < 3 || count > 8) {
         warnings.push(`${label}: sources slide has ${count} sources (expected 3-8)`);
+      }
+      if (Array.isArray(slide.sources)) {
+        for (const entry of slide.sources) {
+          const text = typeof entry === "string" ? entry : String(entry?.title ?? entry?.url ?? entry?.href ?? "");
+          if (text.length > 120) {
+            warnings.push(`${label}: source entry is ${text.length} chars (limit 120)`);
+          }
+        }
+      }
+    }
+
+    // Sources scheme parity with render.js safeHref (https-only links).
+    if (Array.isArray(slide.sources)) {
+      for (const entry of slide.sources) {
+        if (typeof entry === "string") {
+          const s = entry.trim();
+          const seg = s.includes(" — ") ? s.slice(s.indexOf(" — ") + 3).trim() : s;
+          if (/^[a-z][a-z0-9+.-]*:/i.test(seg) && !/^https?:\/\//i.test(seg)) {
+            errors.push(`${label}: source "${seg.slice(0, 40)}…" has a non-http(s) scheme`);
+          }
+        } else if (entry && typeof entry === "object") {
+          const url = String(entry.url ?? entry.href ?? "").trim();
+          if (url && !/^https?:\/\//i.test(url)) {
+            errors.push(`${label}: source url "${url.slice(0, 40)}…" is not http(s)`);
+          }
+        }
       }
     }
   });

@@ -46,11 +46,11 @@ Executive, short:
 
 Three golden decks — three different design directions, deliberately:
 
-- [LLMs, explained](gallery/decks/llm/) — English · technical/studio direction
-- [الخلايا الجذعية](gallery/decks/stem-cells-ar/) — Arabic RTL · editorial direction
-- [The 2008 crisis](gallery/decks/2008/) — English · paper/data direction
+- [LLMs, explained](https://nagdista-dev.github.io/ishrahly/decks/llm/) — English · technical/studio direction
+- [الخلايا الجذعية](https://nagdista-dev.github.io/ishrahly/decks/stem-cells-ar/) — Arabic RTL · editorial direction
+- [The 2008 crisis](https://nagdista-dev.github.io/ishrahly/decks/2008/) — English · paper/data direction
 
-Browse the [gallery](gallery/index.html) for screenshots, or open any deck above directly — each is a standalone `index.html`.
+Browse the [gallery](https://nagdista-dev.github.io/ishrahly/) for screenshots, or open any deck above directly — each is a standalone `index.html`.
 
 ## Features
 

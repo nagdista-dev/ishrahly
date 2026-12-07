@@ -1,0 +1,14 @@
+{
+  "name": "ishrahly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn any topic into an interactive lesson deck.",
+  "scripts": {
+    "test": "node --test skills/ishrahly/tests/*.test.mjs",
+    "validate": "node skills/ishrahly/scripts/validate.mjs",
+    "bundle": "node skills/ishrahly/scripts/bundle.mjs",
+    "contrast": "node skills/ishrahly/scripts/contrast.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

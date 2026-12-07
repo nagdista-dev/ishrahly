@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson deck — ishrahly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400..700&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400..700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/palettes.css">
+  <link rel="stylesheet" href="css/type.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/deck.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <main class="deck" id="deck">
+    <div class="stage">
+      <div class="deck__track"></div>
+
+      <div class="deck__chrome">
+        <div class="deck__progress" aria-hidden="true">
+          <div class="deck__progress-fill"></div>
+        </div>
+        <div class="deck__controls" role="group" aria-label="Deck controls">
+          <button type="button" class="deck__control" data-action="overview" aria-label="Overview" title="Overview (O)">
+            <span data-icon="grid"></span>
+          </button>
+          <button type="button" class="deck__control" data-action="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">
+            <span data-icon="expand"></span>
+          </button>
+          <button type="button" class="deck__control" data-action="help" aria-label="Help" title="Help (?)">
+            <span data-icon="help"></span>
+          </button>
+        </div>
+        <button type="button" class="deck__nav deck__nav--prev" data-action="prev" aria-label="Previous slide" title="Previous slide">
+          <span data-icon="arrow-left"></span>
+        </button>
+        <button type="button" class="deck__nav deck__nav--next" data-action="next" aria-label="Next slide" title="Next slide">
+          <span data-icon="arrow-right"></span>
+        </button>
+        <div class="deck__counter" aria-hidden="true">1 / 1</div>
+      </div>
+
+      <section class="overview" aria-label="Overview">
+        <div class="overview__head">
+          <h2 class="overview__title">Overview</h2>
+          <button type="button" class="overview__close" data-action="close-overview" aria-label="Close overview">
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <div class="overview__grid"></div>
+      </section>
+
+      <section class="help" aria-label="Keyboard shortcuts">
+        <div class="help__head">
+          <h2 class="help__title">Keyboard shortcuts</h2>
+          <button type="button" class="help__close" data-action="close-help" aria-label="Close help">
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <div class="help__panel">
+          <div class="help__row">
+            <span>Next slide</span>
+            <span class="help__keys"><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>Previous slide</span>
+            <span class="help__keys"><kbd>←</kbd><kbd>Shift</kbd>+<kbd>Space</kbd><kbd>PgUp</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>First / last slide</span>
+            <span class="help__keys"><kbd>Home</kbd><kbd>End</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>Overview</span>
+            <span class="help__keys"><kbd>O</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>Fullscreen</span>
+            <span class="help__keys"><kbd>F</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>This help</span>
+            <span class="help__keys"><kbd>?</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>Answer quiz option (quiz open)</span>
+            <span class="help__keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>
+          </div>
+          <div class="help__row">
+            <span>Close overlay / quiz</span>
+            <span class="help__keys"><kbd>Esc</kbd></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="live" class="sr-only" aria-live="polite"></div>
+  </main>
+
+  <noscript>
+    <div style="position:fixed;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#F7F3EC;color:#1A1815;font-family:system-ui,sans-serif;">
+      <p>This lesson deck needs JavaScript to navigate slides and quizzes. Please enable JavaScript and reload.</p>
+    </div>
+  </noscript>
+
+  <script src="content/deck.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>

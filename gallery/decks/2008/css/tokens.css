@@ -1,0 +1,83 @@
+/* ishrahly — design tokens
+   Base values from SPEC.md §12. Palettes, type pairs, rhythms and motion presets
+   override subsets of these tokens. */
+
+:root {
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.75rem;
+  --text-5xl: 5rem;
+  --text-6xl: 6.5rem;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout */
+  --stage-width: 1600px;
+  --stage-height: 900px;
+  --stage-margin: 64px;
+  --slide-pad: 64px;
+  --grid-gap: 24px;
+  --rule-weight: 1px;
+  --cover-scale: 1;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 180ms;
+  --duration-base: 420ms;
+  --duration-hero: 650ms;
+  --stagger: 70ms;
+
+  /* Colors — overridden by palette */
+  --bg: #F7F3EC;
+  --surface: #FFFDF8;
+  --text: #1A1815;
+  --muted: #5F584E;
+  --border: #D9D1C3;
+  --accent: #A8431F;
+  --accent-2: #4F6038;
+  --success: #2F6B3E;
+  --danger: #A62F22;
+  --chart-1: #A8431F;
+  --chart-2: #4F6038;
+  --chart-3: #2E5E8C;
+  --chart-4: #B8862B;
+  --chart-5: #6B4F7A;
+  --grain: 0.04;
+}

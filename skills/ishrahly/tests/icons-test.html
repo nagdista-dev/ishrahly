@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ishrahly icons — gallery</title>
+<style>
+  body { font: 400 14px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #f7f3ec; color: #1a1815; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.note { margin: 0 0 20px; color: #5f584e; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+  figure { margin: 0; padding: 16px; background: #fffdf8; border: 1px solid #d9d1c3; border-radius: 8px; text-align: center; }
+  figure .row { display: flex; align-items: center; justify-content: center; gap: 12px; color: #a8431f; min-height: 32px; }
+  figcaption { font: 600 12px ui-monospace, monospace; margin-top: 10px; overflow-wrap: anywhere; }
+  .count { font: 600 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Icons</h1>
+<p class="note">window.Ishrahly.icons — 24×24 stroke icons. Each cell shows the icon at 24px and 16px.</p>
+<p class="count" id="count">loading…</p>
+<div class="grid" id="grid"></div>
+<script src="../assets/template/js/icons.js"></script>
+<script>
+  (function () {
+    var grid = document.getElementById("grid");
+    var names = Object.keys(window.Ishrahly.icons).sort();
+    names.forEach(function (name) {
+      var fig = document.createElement("figure");
+      var row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = window.Ishrahly.icon(name) + window.Ishrahly.icon(name, 16);
+      var cap = document.createElement("figcaption");
+      cap.textContent = name;
+      fig.appendChild(row);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+    document.getElementById("count").textContent =
+      names.length + " icons: " + names.join(", ");
+  })();
+</script>
+</body>
+</html>

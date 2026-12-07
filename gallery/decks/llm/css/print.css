@@ -1,0 +1,58 @@
+/* ishrahly — print: one slide per page, landscape, no chrome. */
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    overflow: visible;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .deck {
+    display: block;
+    height: auto;
+  }
+
+  .stage {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck__chrome,
+  .quiz-bar,
+  .quiz-sheet,
+  .quiz-scrim,
+  .overview,
+  .help {
+    display: none !important;
+  }
+
+  .deck__track {
+    display: block;
+    transform: none !important;
+  }
+
+  .slide {
+    page-break-after: always;
+    width: 100%;
+    height: 100vh;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

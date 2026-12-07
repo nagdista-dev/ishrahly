@@ -1,0 +1,163 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { validateDeck } from "../scripts/validate.mjs";
+
+function baseDeck() {
+  return {
+    meta: {
+      title: "Test Deck",
+      language: "en",
+      direction: "ltr",
+      theme: "editorial",
+      palette: "paper-ink",
+      typePair: "fraunces-inter",
+      rhythm: "editorial",
+      motif: "brush",
+      motion: "calm",
+      cover: "big-type",
+      quizMode: "inline",
+      numerals: "western",
+      sources: [
+        "https://example.com/a",
+        "https://example.com/b",
+        "https://example.com/c",
+      ],
+    },
+    slides: [
+      {
+        id: "cover",
+        type: "cover",
+        title: "A Short Title",
+        subtitle: "A short subtitle here",
+      },
+      {
+        id: "idea",
+        type: "concept",
+        title: "The Core Idea",
+        body: "A concise explanation that stays brief.",
+        visual: { type: "flow", items: ["one", "two", "three"] },
+        quiz: {
+          question: "What is the core idea?",
+          options: ["Alpha option", "Beta option", "Gamma option"],
+          correct: 1,
+          explanation: "Because the core idea explains it clearly.",
+          concept: "core idea",
+        },
+      },
+      {
+        id: "steps",
+        type: "flow",
+        title: "How It Works",
+        body: "Three steps in order.",
+        visual: { type: "flow", items: ["start here", "do the work", "see the result"] },
+        quiz: {
+          question: "What comes first?",
+          options: ["Start here", "Do the work", "See the result"],
+          correct: 0,
+          explanation: "The process begins at the start.",
+          concept: "process start",
+        },
+      },
+      {
+        id: "recap",
+        type: "recap",
+        title: "Takeaways",
+        body: "One takeaway\nAnother takeaway\nA third takeaway",
+      },
+    ],
+  };
+}
+
+test("valid deck passes with no errors", () => {
+  const result = validateDeck(baseDeck());
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.stats.slides, 4);
+  assert.equal(result.stats.quizzes, 2);
+  assert.deepEqual(result.stats.types, ["cover", "concept", "flow", "recap"]);
+});
+
+test("missing meta.title is an error", () => {
+  const deck = structuredClone(baseDeck());
+  delete deck.meta.title;
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /meta\.title/.test(e)), result.errors.join("; "));
+});
+
+test("duplicate slide ids are an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].id = deck.slides[0].id;
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /duplicate slide id/.test(e)), result.errors.join("; "));
+});
+
+test("quiz correct out of range is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].quiz.correct = 99;
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /quiz\.correct/.test(e)), result.errors.join("; "));
+});
+
+test("unknown slide type is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].type = "banana";
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /unknown slide type/.test(e)), result.errors.join("; "));
+});
+
+test("concept body over 60 words warns", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].body = Array.from({ length: 61 }, () => "word").join(" ");
+  const result = validateDeck(deck);
+  assert.ok(
+    result.warnings.some((w) => /body is 61 words \(limit 60\)/.test(w)),
+    result.warnings.join("; "),
+  );
+});
+
+test("chart labels/values mismatch is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[2].visual = {
+    type: "chart",
+    kind: "bar",
+    labels: ["a", "b"],
+    values: [1, 2, 3],
+  };
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /chart labels/.test(e)), result.errors.join("; "));
+});
+
+test("teaching slide missing quiz is an error", () => {
+  const deck = structuredClone(baseDeck());
+  delete deck.slides[1].quiz;
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /requires a quiz/.test(e)), result.errors.join("; "));
+});
+
+test("invalid layout for slide type is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].layout = "horizontal";
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /layout .* is not a valid variant/.test(e)), result.errors.join("; "));
+});
+
+test("sources slide with fewer than 3 sources warns", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides.push({
+    id: "sources",
+    type: "sources",
+    title: "Sources",
+    sources: ["https://example.com/only"],
+  });
+  const result = validateDeck(deck);
+  assert.ok(
+    result.warnings.some((w) => /sources slide has 1 sources \(expected 3-8\)/.test(w)),
+    result.warnings.join("; "),
+  );
+});
+
+test("script tag in html is an error", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].html = "<p>hi</p><script>alert(1)</script>";
+  const result = validateDeck(deck);
+  assert.ok(result.errors.some((e) => /<script/.test(e)), result.errors.join("; "));
+});

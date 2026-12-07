@@ -1,0 +1,25 @@
+/* ishrahly — theme flavors and layout rhythms
+   Theme rules are small flavor only: radius, rule weight, cover scale.
+   They never change layout. Rhythms set spacing character. */
+
+[data-theme="editorial"] { --radius-md: 2px;  --rule-weight: 1px; --cover-scale: 1; }
+[data-theme="studio"]    { --radius-md: 0;    --rule-weight: 2px; --cover-scale: 1.06; }
+[data-theme="paper"]     { --radius-md: 0;    --rule-weight: 1px; --cover-scale: 0.94; }
+[data-theme="night"]     { --radius-md: 10px; --rule-weight: 1px; --cover-scale: 1.02; }
+
+[data-rhythm="editorial"] {
+  --slide-pad: 72px;
+  --grid-gap: 28px;
+}
+[data-rhythm="technical"] {
+  --slide-pad: 56px;
+  --grid-gap: 20px;
+}
+[data-rhythm="cinematic"] {
+  --slide-pad: 80px;
+  --grid-gap: 32px;
+}
+[data-rhythm="classroom"] {
+  --slide-pad: 64px;
+  --grid-gap: 24px;
+}

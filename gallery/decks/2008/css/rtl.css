@@ -1,0 +1,63 @@
+/* ishrahly — RTL overrides. Logical properties do most of the work; this file
+   holds what direction actually changes: track sign, arrows, Arabic type. */
+
+[data-direction="rtl"] .deck__track {
+  transform: translateX(calc(var(--index, 0) * 100%));
+}
+
+[dir="rtl"] .deck__nav svg {
+  transform: scaleX(-1);
+}
+
+/* Progress fills from the right in RTL (the fill is an inline-start box). */
+
+[dir="rtl"] .deck__progress-fill {
+  margin-inline-start: auto;
+}
+
+/* Arabic typography: 1.6-1.8 line-height, no letter-spacing, no faux styles. */
+
+[dir="rtl"],
+[lang^="ar"] {
+  line-height: 1.7;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+[dir="rtl"] .slide__title,
+[lang^="ar"] .slide__title {
+  line-height: 1.35;
+}
+
+[dir="rtl"] .slide__body,
+[lang^="ar"] .slide__body {
+  line-height: 1.75;
+}
+
+/* Code and Latin terms stay LTR and isolated inside RTL text. */
+
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .code__block,
+[dir="rtl"] .ltr {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .code__block {
+  margin-inline-start: 0;
+}
+
+/* Flow connectors mirror automatically through inset-inline-*, but the
+   horizontal flow list itself must keep reading right to left. */
+
+[dir="rtl"] .flow {
+  direction: rtl;
+}
+
+[dir="rtl"] .flow__label,
+[dir="rtl"] .timeline__label,
+[dir="rtl"] .compare__title {
+  direction: rtl;
+}

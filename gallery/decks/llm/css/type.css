@@ -1,0 +1,34 @@
+/* ishrahly — type pairs
+   Six curated pairs. Arabic-first pairs never use faux bold or italic, keep
+   letter-spacing at 0 and a 1.6-1.8 line-height (applied in rtl.css / base.css). */
+
+[data-type="fraunces-inter"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-type="instrument-inter"] {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-type="space-inter"] {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-type="dm-serif-dm-sans"] {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-type="ibm-plex-arabic"] {
+  --font-display: "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+[data-type="noto-kufi-inter"] {
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

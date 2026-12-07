@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ishrahly layouts — dev board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans&family=DM+Serif+Display&family=Fraunces&family=IBM+Plex+Mono&family=IBM+Plex+Sans+Arabic&family=Inter&family=Instrument+Serif&family=JetBrains+Mono&family=Noto+Kufi+Arabic&family=Space+Grotesk&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/template/css/tokens.css">
+  <link rel="stylesheet" href="../assets/template/css/palettes.css">
+  <link rel="stylesheet" href="../assets/template/css/type.css">
+  <link rel="stylesheet" href="../assets/template/css/base.css">
+  <link rel="stylesheet" href="../assets/template/css/deck.css">
+  <link rel="stylesheet" href="../assets/template/css/layouts.css">
+  <link rel="stylesheet" href="../assets/template/css/themes.css">
+  <link rel="stylesheet" href="../assets/template/css/animations.css">
+  <link rel="stylesheet" href="../assets/template/css/rtl.css">
+  <link rel="stylesheet" href="../assets/template/css/print.css">
+  <style>
+    html, body { overflow: auto; height: auto; }
+    body { padding: 24px; background: #e8e4dc; }
+    .board { max-width: 1180px; margin: 0 auto; }
+    .board > h1 { font: 600 1.6rem/1.2 system-ui; margin: 0 0 4px; }
+    .board > p { font: 400 0.85rem/1.5 system-ui; margin: 0 0 24px; color: #555; }
+    .test-label { font: 600 0.75rem/1.4 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; margin: 28px 0 6px; color: #333; }
+    .test-stage { margin-bottom: 32px; }
+    /* Board preview: scale each real stage down to the column width. */
+    .test-stage.stage { width: 100%; height: auto; aspect-ratio: 16 / 9; outline: 1px solid #bbb; }
+    .test-stage .slide { height: 100%; }
+    .test-stage-rtl { direction: rtl; }
+    #check-report { font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; background: #fff; padding: 12px; }
+  </style>
+</head>
+<body>
+<div class="board" data-palette="paper-ink" data-type="fraunces-inter" data-rhythm="editorial" data-motif="rules" data-motion="calm" data-theme="editorial" data-direction="ltr">
+  <h1>Layout board</h1>
+  <p>One slide per variant from SPEC.md §10. Dev-only; the board scrolls, the slides do not.</p>
+
+  <!-- ============ COVER ============ -->
+  <div class="test-label">cover / big-type</div>
+  <div class="test-stage stage">
+    <section class="slide slide--cover slide--cover--big-type is-active">
+      <header class="slide__head">
+        <p class="slide__eyebrow">ishrahly</p>
+        <h1 class="slide__title">How LLMs Actually Work</h1>
+        <p class="slide__subtitle">A ten-minute tour from tokens to answers, without the hype.</p>
+      </header>
+      <div class="slide__author">Made with ishrahly</div>
+    </section>
+  </div>
+
+  <div class="test-label">cover / split</div>
+  <div class="test-stage stage">
+    <section class="slide slide--cover slide--cover--split is-active" data-palette="studio-lime" data-type="space-inter">
+      <header class="slide__head">
+        <p class="slide__eyebrow">ishrahly</p>
+        <h1 class="slide__title">Vector databases, from SQL to HNSW</h1>
+        <p class="slide__subtitle">For a backend engineer who knows indexes but not embeddings.</p>
+      </header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--diagram">
+            <div class="diagram">
+              <svg viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+                <circle cx="160" cy="160" r="120" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+                <circle cx="160" cy="160" r="80" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+                <circle cx="160" cy="160" r="40" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
+                <circle cx="160" cy="160" r="6" fill="currentColor"/>
+                <circle cx="230" cy="100" r="5" fill="currentColor"/>
+                <circle cx="90" cy="210" r="5" fill="currentColor"/>
+                <circle cx="250" cy="200" r="5" fill="currentColor"/>
+                <circle cx="110" cy="90" r="5" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide__author">Made with ishrahly</div>
+    </section>
+  </div>
+
+  <div class="test-label">cover / diagram</div>
+  <div class="test-stage stage">
+    <section class="slide slide--cover slide--cover--diagram is-active" data-palette="night-amber" data-type="fraunces-inter" data-theme="night">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Astronomy</p>
+        <h1 class="slide__title">Why the night sky is a time machine</h1>
+        <p class="slide__subtitle">Every star you see is a message from the past.</p>
+      </header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--diagram">
+            <div class="diagram">
+              <svg viewBox="0 0 800 450" aria-hidden="true" width="800" height="450">
+                <circle cx="400" cy="225" r="180" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="400" cy="225" r="120" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="400" cy="225" r="60" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="400" cy="225" r="8" fill="currentColor"/>
+                <line x1="400" y1="225" x2="580" y2="105" stroke="currentColor" stroke-width="1"/>
+                <circle cx="580" cy="105" r="6" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide__author">Made with ishrahly</div>
+    </section>
+  </div>
+
+  <div class="test-label">cover / quote</div>
+  <div class="test-stage stage">
+    <section class="slide slide--cover slide--cover--quote is-active" data-palette="plum-sand" data-type="instrument-inter">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Policy</p>
+        <h1 class="slide__title">Good regulation is a conversation, not a wall</h1>
+        <p class="slide__subtitle">What one law learned from a decade of feedback.</p>
+      </header>
+      <div class="slide__author">Made with ishrahly</div>
+    </section>
+  </div>
+
+  <div class="test-label">cover / number</div>
+  <div class="test-stage stage">
+    <section class="slide slide--cover slide--cover--number is-active" data-palette="cobalt-paper" data-type="fraunces-inter" data-theme="paper">
+      <header class="slide__head">
+        <p class="slide__eyebrow">The 2008 crisis</p>
+        <h1 class="slide__title">What $639 billion of losses actually looked like</h1>
+      </header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--stat">
+            <div class="stat">
+              <span class="stat__value">$639B</span>
+              <span class="stat__label">In subprime-related losses, by 2009</span>
+              <span class="stat__detail">IMF estimate, cited on the sources slide.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide__author">Made with ishrahly</div>
+    </section>
+  </div>
+
+  <!-- ============ STATEMENT ============ -->
+  <div class="test-label">statement / left</div>
+  <div class="test-stage stage">
+    <section class="slide slide--statement slide--statement--left is-active">
+      <header class="slide__head">
+        <p class="slide__eyebrow">The point</p>
+        <h2 class="slide__title">Attention is just weighted lookup, repeated</h2>
+        <div class="slide__body"><p>Every layer asks the same question: which earlier tokens matter for this one?</p></div>
+      </header>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">02</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">statement / center</div>
+  <div class="test-stage stage">
+    <section class="slide slide--statement slide--statement--center is-active" data-palette="mono-signal">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Question</p>
+        <h2 class="slide__title">What would you keep if you could only keep one slide?</h2>
+      </header>
+      <footer class="slide__footer"><span class="slide__footer-title">A deck about decks</span><span class="slide__footer-source"></span><span class="slide__footer-num">03</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">statement / full-bleed</div>
+  <div class="test-stage stage">
+    <section class="slide slide--statement slide--statement--full-bleed is-active" data-palette="studio-lime" data-type="space-inter">
+      <header class="slide__head">
+        <h2 class="slide__title">The model does not know what it does not know</h2>
+      </header>
+      <div class="slide__main" aria-hidden="true">
+        <div class="viz viz--diagram">
+          <div class="diagram">
+            <svg viewBox="0 0 600 400" width="600" height="400">
+              <rect x="40" y="40" width="520" height="320" fill="none" stroke="currentColor" stroke-width="1"/>
+              <line x1="40" y1="200" x2="560" y2="200" stroke="currentColor" stroke-width="1"/>
+              <circle cx="300" cy="200" r="90" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Uncertainty</span><span class="slide__footer-source"></span><span class="slide__footer-num">04</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ CONCEPT ============ -->
+  <div class="test-label">concept / split-right</div>
+  <div class="test-stage stage">
+    <section class="slide slide--concept slide--concept--split-right is-active">
+      <header class="slide__head">
+        <p class="slide__eyebrow">The core idea</p>
+        <h2 class="slide__title">It is prediction, all the way down</h2>
+      </header>
+      <div class="slide__main">
+        <div class="slide__body"><p>An LLM does not look up answers. It predicts the next token, one at a time, from patterns learned in training.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--flow">
+            <ol class="flow">
+              <li class="flow__step"><span class="flow__num">01</span><span class="flow__label">prompt</span></li>
+              <li class="flow__step"><span class="flow__num">02</span><span class="flow__label">tokens</span></li>
+              <li class="flow__step"><span class="flow__num">03</span><span class="flow__label">probabilities</span></li>
+              <li class="flow__step"><span class="flow__num">04</span><span class="flow__label">next token</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="quiz"><button class="quiz-bar" type="button"><span class="quiz-bar__dot"></span>Check your understanding · 1 question</button></div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source">Source: Vaswani et al., 2017</span><span class="slide__footer-num">05</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">concept / split-left</div>
+  <div class="test-stage stage">
+    <section class="slide slide--concept slide--concept--split-left is-active" data-palette="moss-clay">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Biology</p>
+        <h2 class="slide__title">Stem cells are blank checks with rules</h2>
+      </header>
+      <div class="slide__main">
+        <div class="slide__body"><p>They can renew themselves or become specialized. The environment decides which check gets cashed.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--layers">
+            <ul class="layers">
+              <li class="layers__item"><span class="layers__label">Totipotent</span><span class="layers__detail">can become anything</span></li>
+              <li class="layers__item"><span class="layers__label">Pluripotent</span><span class="layers__detail">most tissue types</span></li>
+              <li class="layers__item"><span class="layers__label">Multipotent</span><span class="layers__detail">a family of cells</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Stem cells</span><span class="slide__footer-source"></span><span class="slide__footer-num">06</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">concept / stacked</div>
+  <div class="test-stage stage">
+    <section class="slide slide--concept slide--concept--stacked is-active">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Mechanism</p>
+        <h2 class="slide__title">One cell becomes many by ignoring its neighbors</h2>
+      </header>
+      <div class="slide__main">
+        <div class="slide__body"><p>Signals from surrounding cells tell a stem cell what to become. When a cell stops listening, it starts a new lineage.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--diagram">
+            <div class="diagram">
+              <svg viewBox="0 0 600 160" width="600" height="160" aria-hidden="true">
+                <circle cx="60" cy="80" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="170" cy="80" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="280" cy="80" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="390" cy="80" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="500" cy="80" r="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                <line x1="84" y1="80" x2="146" y2="80" stroke="currentColor" stroke-width="1"/>
+                <line x1="194" y1="80" x2="256" y2="80" stroke="currentColor" stroke-width="1"/>
+                <line x1="304" y1="80" x2="366" y2="80" stroke="currentColor" stroke-width="1"/>
+                <line x1="414" y1="80" x2="476" y2="80" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Stem cells</span><span class="slide__footer-source"></span><span class="slide__footer-num">07</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">concept / definition</div>
+  <div class="test-stage stage">
+    <section class="slide slide--concept slide--concept--definition is-active" data-palette="ocean-mist">
+      <header class="slide__head">
+        <p class="slide__eyebrow">Definition</p>
+        <h2 class="slide__title">What attention actually computes</h2>
+      </header>
+      <div class="slide__main">
+        <div class="slide__body"><p>A weighted average of every earlier token's value, where the weights come from how well the current token's query matches each key.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--quote">
+            <figure class="quote">
+              <blockquote class="quote__text">Softmax(QKᵀ / √d) · V</blockquote>
+              <figcaption class="quote__attr">The whole mechanism in one line</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Attention</span><span class="slide__footer-source"></span><span class="slide__footer-num">08</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ FLOW ============ -->
+  <div class="test-label">flow / horizontal</div>
+  <div class="test-stage stage">
+    <section class="slide slide--flow slide--flow--horizontal is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Process</p><h2 class="slide__title">How a token becomes an answer</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--flow">
+            <ol class="flow">
+              <li class="flow__step"><span class="flow__num">01</span><span class="flow__label">tokenize</span></li>
+              <li class="flow__step"><span class="flow__num">02</span><span class="flow__label">embed</span></li>
+              <li class="flow__step"><span class="flow__num">03</span><span class="flow__label">attend</span></li>
+              <li class="flow__step"><span class="flow__num">04</span><span class="flow__label">sample</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">09</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">flow / vertical</div>
+  <div class="test-stage stage">
+    <section class="slide slide--flow slide--flow--vertical is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Checklist</p><h2 class="slide__title">The four steps that never change</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--flow">
+            <ol class="flow">
+              <li class="flow__step"><span class="flow__num">1</span><span class="flow__label">Read the input</span></li>
+              <li class="flow__step"><span class="flow__num">2</span><span class="flow__label">Build a representation</span></li>
+              <li class="flow__step"><span class="flow__num">3</span><span class="flow__label">Predict the next piece</span></li>
+              <li class="flow__step"><span class="flow__num">4</span><span class="flow__label">Repeat with the new context</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">10</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">flow / cycle</div>
+  <div class="test-stage stage">
+    <section class="slide slide--flow slide--flow--cycle is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Loop</p><h2 class="slide__title">The training loop</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--flow">
+            <ol class="flow">
+              <li class="flow__step" style="--i:0; --n:4"><span class="flow__num">1</span><span class="flow__label">predict</span></li>
+              <li class="flow__step" style="--i:1; --n:4"><span class="flow__num">2</span><span class="flow__label">compare</span></li>
+              <li class="flow__step" style="--i:2; --n:4"><span class="flow__num">3</span><span class="flow__label">adjust</span></li>
+              <li class="flow__step" style="--i:3; --n:4"><span class="flow__num">4</span><span class="flow__label">repeat</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Training</span><span class="slide__footer-source"></span><span class="slide__footer-num">11</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ COMPARE ============ -->
+  <div class="test-label">compare / two-column</div>
+  <div class="test-stage stage">
+    <section class="slide slide--compare slide--compare--two-column is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Tradeoff</p><h2 class="slide__title">Exact search vs approximate search</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--compare">
+            <div class="compare">
+              <div class="compare__side compare__side--left">
+                <h3 class="compare__title">Exact (flat)</h3>
+                <ul class="compare__items"><li>Compares every vector</li><li>Always finds the true nearest</li><li>Slow at millions of rows</li></ul>
+              </div>
+              <div class="compare__side compare__side--right">
+                <h3 class="compare__title">Approximate (HNSW)</h3>
+                <ul class="compare__items"><li>Walks a graph of neighbors</li><li>Usually finds a near neighbor</li><li>Fast at millions of rows</li></ul>
+              </div>
+              <div class="compare__criteria"><span class="compare__criterion">speed</span><span class="compare__criterion">recall</span><span class="compare__criterion">memory</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Vector databases</span><span class="slide__footer-source"></span><span class="slide__footer-num">12</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">compare / matrix</div>
+  <div class="test-stage stage">
+    <section class="slide slide--compare slide--compare--matrix is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Decision</p><h2 class="slide__title">Two stores, five honest criteria</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--compare">
+            <div class="compare">
+              <div class="compare__side compare__side--left">
+                <h3 class="compare__title">Postgres + pgvector</h3>
+                <ul class="compare__items"><li>One database to run</li><li>Good to 10M vectors</li><li>SQL joins</li><li>Familiar ops</li><li>Free</li></ul>
+              </div>
+              <div class="compare__side compare__side--right">
+                <h3 class="compare__title">Dedicated vector DB</h3>
+                <ul class="compare__items"><li>Two systems to run</li><li>Good past 100M</li><li>Metadata filters</li><li>New ops surface</li><li>Paid tiers</li></ul>
+              </div>
+              <div class="compare__criteria"><span class="compare__criterion">ops</span><span class="compare__criterion">scale</span><span class="compare__criterion">query</span><span class="compare__criterion">team</span><span class="compare__criterion">cost</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Vector databases</span><span class="slide__footer-source"></span><span class="slide__footer-num">13</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">compare / before-after</div>
+  <div class="test-stage stage">
+    <section class="slide slide--compare slide--compare--before-after is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Change</p><h2 class="slide__title">What the index change bought us</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--compare">
+            <div class="compare">
+              <div class="compare__side compare__side--left">
+                <h3 class="compare__title">Before</h3>
+                <ul class="compare__items"><li>Full scan per query</li><li>1.2s p95</li><li>One worker saturated</li></ul>
+              </div>
+              <div class="compare__side compare__side--right">
+                <h3 class="compare__title">After</h3>
+                <ul class="compare__items"><li>Graph traversal</li><li>18ms p95</li><li>Four workers comfortable</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Vector databases</span><span class="slide__footer-source"></span><span class="slide__footer-num">14</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ TIMELINE ============ -->
+  <div class="test-label">timeline / horizontal</div>
+  <div class="test-stage stage">
+    <section class="slide slide--timeline slide--timeline--horizontal is-active" data-palette="cobalt-paper" data-theme="paper">
+      <header class="slide__head"><p class="slide__eyebrow">History</p><h2 class="slide__title">How the 2008 crisis unfolded</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--timeline">
+            <ol class="timeline">
+              <li class="timeline__item"><span class="timeline__date">2007</span><span class="timeline__label">Subprime defaults rise</span><span class="timeline__detail">Housing prices stall.</span></li>
+              <li class="timeline__item"><span class="timeline__date">Mar 2008</span><span class="timeline__label">Bear Stearns falls</span></li>
+              <li class="timeline__item"><span class="timeline__date">Sep 2008</span><span class="timeline__label">Lehman collapses</span></li>
+              <li class="timeline__item"><span class="timeline__date">Oct 2008</span><span class="timeline__label">Bank rescue passes</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">The 2008 crisis</span><span class="slide__footer-source"></span><span class="slide__footer-num">15</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">timeline / vertical</div>
+  <div class="test-stage stage">
+    <section class="slide slide--timeline slide--timeline--vertical is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Sequence</p><h2 class="slide__title">From a paper to a product</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--timeline">
+            <ol class="timeline">
+              <li class="timeline__item"><span class="timeline__date">2017</span><span class="timeline__label">The transformer paper</span><span class="timeline__detail">Attention replaces recurrence.</span></li>
+              <li class="timeline__item"><span class="timeline__date">2018</span><span class="timeline__label">Pretraining + fine-tuning</span></li>
+              <li class="timeline__item"><span class="timeline__date">2020</span><span class="timeline__label">Scaling laws land</span></li>
+              <li class="timeline__item"><span class="timeline__date">2022</span><span class="timeline__label">Chat becomes the interface</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">16</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">timeline / milestones</div>
+  <div class="test-stage stage">
+    <section class="slide slide--timeline slide--timeline--milestones is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Milestones</p><h2 class="slide__title">Four moments that made the modern model</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--timeline">
+            <ol class="timeline">
+              <li class="timeline__item"><span class="timeline__date">1958</span><span class="timeline__label">Perceptron</span><span class="timeline__detail">The first trainable neuron.</span></li>
+              <li class="timeline__item"><span class="timeline__date">1986</span><span class="timeline__label">Backpropagation popularized</span></li>
+              <li class="timeline__item"><span class="timeline__date">2012</span><span class="timeline__label">AlexNet</span><span class="timeline__detail">Deep learning wins ImageNet.</span></li>
+              <li class="timeline__item"><span class="timeline__date">2017</span><span class="timeline__label">Transformer</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">17</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ DATA ============ -->
+  <div class="test-label">data / stat</div>
+  <div class="test-stage stage">
+    <section class="slide slide--data slide--data--stat is-active">
+      <header class="slide__head"><p class="slide__eyebrow">One number</p><h2 class="slide__title">Context windows grew 1000× in four years</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--stat">
+            <div class="stat">
+              <span class="stat__value">1M</span>
+              <span class="stat__label">tokens of context in current frontier models</span>
+              <span class="stat__detail">Up from roughly 1K in 2020.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source">Source: model documentation</span><span class="slide__footer-num">18</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">data / bar</div>
+  <div class="test-stage stage">
+    <section class="slide slide--data slide--data--bar is-active" data-palette="studio-lime" data-type="space-inter" data-theme="studio">
+      <header class="slide__head"><p class="slide__eyebrow">Adoption</p><h2 class="slide__title">Who is actually using AI at work</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--chart">
+            <div class="chart">
+              <svg viewBox="0 0 640 300" role="img" aria-label="Bar chart: share of workers using AI, by role">
+                <line class="chart__axis" x1="48" y1="260" x2="620" y2="260"/>
+                <line class="chart__grid" x1="48" y1="200" x2="620" y2="200"/>
+                <line class="chart__grid" x1="48" y1="140" x2="620" y2="140"/>
+                <line class="chart__grid" x1="48" y1="80" x2="620" y2="80"/>
+                <rect class="chart__bar" x="80" y="120" width="70" height="140"/>
+                <rect class="chart__bar is-highlight" x="200" y="60" width="70" height="200"/>
+                <rect class="chart__bar" x="320" y="160" width="70" height="100"/>
+                <rect class="chart__bar" x="440" y="200" width="70" height="60"/>
+                <text class="chart__label" x="115" y="280" text-anchor="middle">writers</text>
+                <text class="chart__label" x="235" y="280" text-anchor="middle">coders</text>
+                <text class="chart__label" x="355" y="280" text-anchor="middle">analysts</text>
+                <text class="chart__label" x="475" y="280" text-anchor="middle">lawyers</text>
+                <text class="chart__value" x="115" y="110" text-anchor="middle">48%</text>
+                <text class="chart__value" x="235" y="50" text-anchor="middle">72%</text>
+                <text class="chart__value" x="355" y="150" text-anchor="middle">34%</text>
+                <text class="chart__value" x="475" y="190" text-anchor="middle">21%</text>
+              </svg>
+            </div>
+            <p class="chart__source">Sample data for the layout board.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Adoption</span><span class="slide__footer-source"></span><span class="slide__footer-num">19</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">data / line</div>
+  <div class="test-stage stage">
+    <section class="slide slide--data slide--data--line is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Trend</p><h2 class="slide__title">Cost per million tokens, falling fast</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--chart">
+            <div class="chart">
+              <svg viewBox="0 0 640 300" role="img" aria-label="Line chart: cost per million tokens over time">
+                <line class="chart__axis" x1="48" y1="260" x2="620" y2="260"/>
+                <line class="chart__grid" x1="48" y1="200" x2="620" y2="200"/>
+                <line class="chart__grid" x1="48" y1="140" x2="620" y2="140"/>
+                <line class="chart__grid" x1="48" y1="80" x2="620" y2="80"/>
+                <polyline class="chart__line" points="70,80 180,120 290,170 400,205 510,230 600,245"/>
+                <circle class="chart__dot" cx="70" cy="80" r="4"/>
+                <circle class="chart__dot" cx="180" cy="120" r="4"/>
+                <circle class="chart__dot" cx="290" cy="170" r="4"/>
+                <circle class="chart__dot" cx="400" cy="205" r="4"/>
+                <circle class="chart__dot" cx="510" cy="230" r="4"/>
+                <circle class="chart__dot" cx="600" cy="245" r="4"/>
+                <text class="chart__label" x="70" y="280" text-anchor="middle">2020</text>
+                <text class="chart__label" x="180" y="280" text-anchor="middle">2021</text>
+                <text class="chart__label" x="290" y="280" text-anchor="middle">2022</text>
+                <text class="chart__label" x="400" y="280" text-anchor="middle">2023</text>
+                <text class="chart__label" x="510" y="280" text-anchor="middle">2024</text>
+                <text class="chart__label" x="600" y="280" text-anchor="middle">2025</text>
+              </svg>
+            </div>
+            <p class="chart__source">Sample data for the layout board.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Costs</span><span class="slide__footer-source"></span><span class="slide__footer-num">20</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">data / annotated</div>
+  <div class="test-stage stage">
+    <section class="slide slide--data slide--data--annotated is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Reading the chart</p><h2 class="slide__title">The dip is the release, not the trend</h2></header>
+      <div class="slide__main">
+        <div class="slide__body"><p>Prices fell steadily, then dropped sharply when a cheaper architecture shipped. The annotation marks the release, not a market change.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--chart">
+            <div class="chart">
+              <svg viewBox="0 0 640 260" role="img" aria-label="Annotated line chart">
+                <line class="chart__axis" x1="48" y1="220" x2="620" y2="220"/>
+                <polyline class="chart__line" points="70,60 180,90 290,120 400,180 510,195 600,205"/>
+                <circle class="chart__dot" cx="400" cy="180" r="5"/>
+                <line class="chart__axis" x1="400" y1="180" x2="400" y2="70"/>
+                <text class="chart__value" x="412" y="64">release here</text>
+                <text class="chart__label" x="70" y="240" text-anchor="middle">2020</text>
+                <text class="chart__label" x="290" y="240" text-anchor="middle">2022</text>
+                <text class="chart__label" x="510" y="240" text-anchor="middle">2024</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Costs</span><span class="slide__footer-source"></span><span class="slide__footer-num">21</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ CODE ============ -->
+  <div class="test-label">code / full</div>
+  <div class="test-stage stage">
+    <section class="slide slide--code slide--code--full is-active" data-palette="studio-lime" data-type="space-inter" data-theme="studio">
+      <header class="slide__head"><p class="slide__eyebrow">Code</p><h2 class="slide__title">Attention in twenty lines</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--code">
+            <pre class="code__block"><code><span class="code__line"><span class="code__num">1</span><span class="code__text">function attention(Q, K, V) {</span></span><span class="code__line"><span class="code__num">2</span><span class="code__text">  const scores = matmul(Q, transpose(K));</span></span><span class="code__line is-highlight"><span class="code__num">3</span><span class="code__text">  const weights = softmax(scores.map(s => s / Math.sqrt(d)));</span></span><span class="code__line"><span class="code__num">4</span><span class="code__text">  return matmul(weights, V);</span></span><span class="code__line"><span class="code__num">5</span><span class="code__text">}</span></span></code></pre>
+            <p class="code__caption">Line 3 is the only part that makes it attention.</p>
+          </div>
+        </div>
+      </div>
+      <div class="quiz"><button class="quiz-bar" type="button"><span class="quiz-bar__dot"></span>Check your understanding · 1 question</button></div>
+      <footer class="slide__footer"><span class="slide__footer-title">Attention</span><span class="slide__footer-source"></span><span class="slide__footer-num">22</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">code / split</div>
+  <div class="test-stage stage">
+    <section class="slide slide--code slide--code--split is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Code</p><h2 class="slide__title">A cosine similarity you can read</h2></header>
+      <div class="slide__main">
+        <div class="slide__body"><p>The dot product measures agreement. Dividing by the lengths removes scale, leaving only direction.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--code">
+            <pre class="code__block"><code><span class="code__line"><span class="code__num">1</span><span class="code__text">function cosine(a, b) {</span></span><span class="code__line"><span class="code__num">2</span><span class="code__text">  const dot = a.reduce((s, x, i) => s + x * b[i], 0);</span></span><span class="code__line is-highlight"><span class="code__num">3</span><span class="code__text">  const len = Math.hypot(...a) * Math.hypot(...b);</span></span><span class="code__line"><span class="code__num">4</span><span class="code__text">  return dot / len;</span></span><span class="code__line"><span class="code__num">5</span><span class="code__text">}</span></span></code></pre>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Vector databases</span><span class="slide__footer-source"></span><span class="slide__footer-num">23</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">code / annotated</div>
+  <div class="test-stage stage">
+    <section class="slide slide--code slide--code--annotated is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Code</p><h2 class="slide__title">The two lines that matter</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--code">
+            <pre class="code__block"><code><span class="code__line"><span class="code__num">1</span><span class="code__text">const chunks = split(text, 512);</span></span><span class="code__line is-highlight"><span class="code__num">2</span><span class="code__text">const vectors = await embed(chunks);</span></span><span class="code__line"><span class="code__num">3</span><span class="code__text">await index.upsert(vectors);</span></span><span class="code__line is-highlight"><span class="code__num">4</span><span class="code__text">const hits = await index.query(embed(question), 5);</span></span></code></pre>
+            <p class="code__caption">Indexing and querying must use the same embedding model.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Vector databases</span><span class="slide__footer-source"></span><span class="slide__footer-num">24</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ TRAP ============ -->
+  <div class="test-label">trap / before-after</div>
+  <div class="test-stage stage">
+    <section class="slide slide--trap slide--trap--before-after is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Common mistake</p><h2 class="slide__title">The model does not retrieve your document</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--trap">
+            <div class="trap">
+              <div class="trap__col trap__col--myth"><span class="trap__tag">What people think</span><p class="trap__text">It searches a database of your files and quotes the answer.</p></div>
+              <div class="trap__col trap__col--fact"><span class="trap__tag">What is actually happening</span><p class="trap__text">Your files are pasted into the context. The model predicts an answer from everything in that window.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quiz"><button class="quiz-bar" type="button"><span class="quiz-bar__dot"></span>Check your understanding · 1 question</button></div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">25</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">trap / myth-fact</div>
+  <div class="test-stage stage">
+    <section class="slide slide--trap slide--trap--myth-fact is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Myth</p><h2 class="slide__title">Stem cells are not magic</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--trap">
+            <div class="trap">
+              <div class="trap__col trap__col--myth"><span class="trap__tag">Myth</span><p class="trap__text">They can become any cell, any time, with no limits.</p></div>
+              <div class="trap__col trap__col--fact"><span class="trap__tag">Fact</span><p class="trap__text">Potency narrows with each step. Most adult stem cells are multipotent, not pluripotent.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Stem cells</span><span class="slide__footer-source"></span><span class="slide__footer-num">26</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">trap / crossed-out</div>
+  <div class="test-stage stage">
+    <section class="slide slide--trap slide--trap--crossed-out is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Correction</p><h2 class="slide__title">More context is not always better</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--trap">
+            <div class="trap">
+              <div class="trap__col trap__col--myth"><span class="trap__tag">The assumption</span><p class="trap__text">A bigger context window always improves the answer.</p></div>
+              <div class="trap__col trap__col--fact"><span class="trap__tag">The correction</span><p class="trap__text">Long inputs dilute attention and cost more. Curate the context; do not just fill it.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">27</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ RECAP ============ -->
+  <div class="test-label">recap / cards</div>
+  <div class="test-stage stage">
+    <section class="slide slide--recap slide--recap--cards is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Recap</p><h2 class="slide__title">Three things worth keeping</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--recap">
+            <ol class="recap">
+              <li class="recap__item"><span class="recap__num">01</span><span class="recap__text">Prediction, not lookup.</span></li>
+              <li class="recap__item"><span class="recap__num">02</span><span class="recap__text">Attention weighs what came before.</span></li>
+              <li class="recap__item"><span class="recap__num">03</span><span class="recap__text">Context is the model's working memory.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">28</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">recap / list</div>
+  <div class="test-stage stage">
+    <section class="slide slide--recap slide--recap--list is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Recap</p><h2 class="slide__title">What to remember</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--recap">
+            <ol class="recap">
+              <li class="recap__item"><span class="recap__num">1</span><span class="recap__text">Stem cells renew and differentiate.</span></li>
+              <li class="recap__item"><span class="recap__num">2</span><span class="recap__text">Potency narrows over time.</span></li>
+              <li class="recap__item"><span class="recap__num">3</span><span class="recap__text">The niche decides the outcome.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">Stem cells</span><span class="slide__footer-source"></span><span class="slide__footer-num">29</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">recap / three-up</div>
+  <div class="test-stage stage">
+    <section class="slide slide--recap slide--recap--three-up is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Recap</p><h2 class="slide__title">The crisis in three lines</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--recap">
+            <ol class="recap">
+              <li class="recap__item"><span class="recap__num">01</span><span class="recap__text">Bad loans were packaged as safe bonds.</span></li>
+              <li class="recap__item"><span class="recap__num">02</span><span class="recap__text">Leverage turned losses into collapses.</span></li>
+              <li class="recap__item"><span class="recap__num">03</span><span class="recap__text">Governments bought the hole shut.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">The 2008 crisis</span><span class="slide__footer-source"></span><span class="slide__footer-num">30</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ SOURCES ============ -->
+  <div class="test-label">sources / list</div>
+  <div class="test-stage stage">
+    <section class="slide slide--sources slide--sources--list is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Sources</p><h2 class="slide__title">Where this came from</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--sources">
+            <ol class="sources">
+              <li class="sources__item"><a class="sources__link" href="https://arxiv.org/abs/1706.03762" rel="noopener noreferrer">Vaswani et al., Attention Is All You Need</a><span class="sources__meta">2017</span></li>
+              <li class="sources__item"><a class="sources__link" href="https://arxiv.org/abs/2001.08361" rel="noopener noreferrer">Kaplan et al., Scaling Laws for Neural Language Models</a><span class="sources__meta">2020</span></li>
+              <li class="sources__item"><a class="sources__link" href="https://www.anthropic.com/research" rel="noopener noreferrer">Anthropic research index</a><span class="sources__meta">accessed 2026-12</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">How LLMs work</span><span class="slide__footer-source"></span><span class="slide__footer-num">31</span></footer>
+    </section>
+  </div>
+
+  <div class="test-label">sources / two-column</div>
+  <div class="test-stage stage">
+    <section class="slide slide--sources slide--sources--two-column is-active">
+      <header class="slide__head"><p class="slide__eyebrow">Sources</p><h2 class="slide__title">Further reading</h2></header>
+      <div class="slide__main">
+        <div class="slide__visual">
+          <div class="viz viz--sources">
+            <ol class="sources">
+              <li class="sources__item"><a class="sources__link" href="https://www.federalreserve.gov/" rel="noopener noreferrer">Federal Reserve history</a><span class="sources__meta">2008</span></li>
+              <li class="sources__item"><a class="sources__link" href="https://www.imf.org/" rel="noopener noreferrer">IMF, Global Financial Stability Report</a><span class="sources__meta">2009</span></li>
+              <li class="sources__item"><a class="sources__link" href="https://www.sec.gov/" rel="noopener noreferrer">SEC filings archive</a><span class="sources__meta">accessed 2026-12</span></li>
+              <li class="sources__item"><a class="sources__link" href="https://www.bis.org/" rel="noopener noreferrer">BIS annual report</a><span class="sources__meta">2009</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <footer class="slide__footer"><span class="slide__footer-title">The 2008 crisis</span><span class="slide__footer-source"></span><span class="slide__footer-num">32</span></footer>
+    </section>
+  </div>
+
+  <!-- ============ RTL SAMPLE ============ -->
+  <div class="test-label">RTL / Arabic concept slide</div>
+  <div class="test-stage stage test-stage-rtl" dir="rtl" lang="ar">
+    <section class="slide slide--concept slide--concept--split-right is-active" data-palette="moss-clay" data-type="ibm-plex-arabic" data-theme="editorial">
+      <header class="slide__head">
+        <p class="slide__eyebrow">الفكرة الأساسية</p>
+        <h2 class="slide__title">الخلايا الجذعية قادرة على التجدد والتحول</h2>
+      </header>
+      <div class="slide__main">
+        <div class="slide__body"><p>الخلية الجذعية تستطيع أن تنسخ نفسها أو تتحول إلى نوع متخصص. البيئة المحيطة هي التي تحدد أي طريق تسلك.</p></div>
+        <div class="slide__visual">
+          <div class="viz viz--layers">
+            <ul class="layers">
+              <li class="layers__item"><span class="layers__label">شاملة القدرة</span><span class="layers__detail">تكوّن كل الأنسجة</span></li>
+              <li class="layers__item"><span class="layers__label">متعددة القدرة</span><span class="layers__detail">معظم أنواع الخلايا</span></li>
+              <li class="layers__item"><span class="layers__label">محدودة القدرة</span><span class="layers__detail">عائلة واحدة من الخلايا</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="quiz"><button class="quiz-bar" type="button"><span class="quiz-bar__dot"></span>اختبر فهمك · سؤال واحد</button></div>
+      <footer class="slide__footer"><span class="slide__footer-title">الخلايا الجذعية</span><span class="slide__footer-source"></span><span class="slide__footer-num">33</span></footer>
+    </section>
+  </div>
+</div>
+<script>
+  // Dev-only overflow check: open with ?check=1. Each slide runs at the real
+  // stage size for the current viewport, and the report lands in <title>.
+  (function () {
+    if (!location.search.includes('check')) return;
+
+    document.querySelectorAll('.test-stage').forEach(function (el) {
+      el.classList.remove('test-stage');
+    });
+
+    const results = [];
+    document.querySelectorAll('.stage').forEach(function (stage, i) {
+      const slide = stage.querySelector('.slide');
+      const labelEl = stage.previousElementSibling;
+      const label = labelEl ? labelEl.textContent.trim() : 'stage ' + i;
+      const sr = slide.getBoundingClientRect();
+      const overflowing = [];
+      slide.querySelectorAll('*').forEach(function (el) {
+        if (el.closest('svg') && el.tagName !== 'svg') return;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        if (r.bottom > sr.bottom + 1 || r.right > sr.right + 1 || r.left < sr.left - 1 || r.top < sr.top - 1) {
+          overflowing.push(((el.className && typeof el.className === 'string') ? el.className : el.tagName).slice(0, 40));
+        }
+      });
+      results.push({
+        label: label,
+        dy: slide.scrollHeight - slide.clientHeight,
+        dx: slide.scrollWidth - slide.clientWidth,
+        over: [...new Set(overflowing)].slice(0, 5)
+      });
+    });
+
+    const bad = results.filter(function (r) { return r.dy > 0 || r.dx > 0 || r.over.length; });
+    const report = { viewport: [innerWidth, innerHeight], stages: results.length, bad: bad };
+    document.title = 'CHECK ' + JSON.stringify(report);
+
+    const pre = document.createElement('pre');
+    pre.id = 'check-report';
+    pre.textContent = 'CHECK ' + JSON.stringify(report, null, 2);
+    document.body.prepend(pre);
+  })();
+</script>
+</body>
+</html>

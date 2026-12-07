@@ -1,0 +1,60 @@
+/* ishrahly — curated palettes
+   Eight palettes, each defining the full color token set. Contrast is verified by
+   scripts/contrast.mjs (WCAG 2.2 AA: body text >= 4.5:1, large text/UI >= 3:1). */
+
+[data-palette="paper-ink"] {
+  --bg: #F7F3EC; --surface: #FFFDF8; --text: #1A1815; --muted: #5F584E;
+  --border: #D9D1C3; --accent: #A8431F; --accent-2: #4F6038;
+  --success: #2F6B3E; --danger: #A62F22;
+  --chart-1: #A8431F; --chart-2: #4F6038; --chart-3: #2E5E8C;
+  --chart-4: #B8862B; --chart-5: #6B4F7A; --grain: 0.04;
+}
+[data-palette="studio-lime"] {
+  --bg: #111214; --surface: #1A1C20; --text: #F2EFE9; --muted: #A7ABB4;
+  --border: #2E323A; --accent: #C6F24E; --accent-2: #F2EFE9;
+  --success: #7ED9A0; --danger: #FF7A6E;
+  --chart-1: #C6F24E; --chart-2: #F2EFE9; --chart-3: #A7ABB4;
+  --chart-4: #6FA8FF; --chart-5: #F2B544; --grain: 0.03;
+}
+[data-palette="cobalt-paper"] {
+  --bg: #FCFCFA; --surface: #FFFFFF; --text: #1B1B1B; --muted: #5C5C5C;
+  --border: #DCDCDC; --accent: #1A44B8; --accent-2: #C42E24;
+  --success: #2E6B43; --danger: #B3261E;
+  --chart-1: #1A44B8; --chart-2: #C42E24; --chart-3: #1B1B1B;
+  --chart-4: #7A7A7A; --chart-5: #B8862B; --grain: 0.02;
+}
+[data-palette="night-amber"] {
+  --bg: #0B1220; --surface: #121C2E; --text: #E8DCC8; --muted: #A3AFC0;
+  --border: #1E2A3D; --accent: #F2B544; --accent-2: #E8DCC8;
+  --success: #6FCF97; --danger: #FF7A7A;
+  --chart-1: #F2B544; --chart-2: #E8DCC8; --chart-3: #A3AFC0;
+  --chart-4: #6FA8FF; --chart-5: #C6F24E; --grain: 0.05;
+}
+[data-palette="moss-clay"] {
+  --bg: #F4F1EA; --surface: #FBF9F4; --text: #1E241C; --muted: #5C6657;
+  --border: #D5D0C3; --accent: #356046; --accent-2: #A85A3A;
+  --success: #356046; --danger: #A63D2F;
+  --chart-1: #356046; --chart-2: #A85A3A; --chart-3: #A8861F;
+  --chart-4: #4F6F8C; --chart-5: #6B4F7A; --grain: 0.04;
+}
+[data-palette="plum-sand"] {
+  --bg: #F6F1EA; --surface: #FFFDF9; --text: #241C24; --muted: #665766;
+  --border: #DCCFD9; --accent: #5E2450; --accent-2: #9A7A1F;
+  --success: #2F6B3E; --danger: #A62F22;
+  --chart-1: #5E2450; --chart-2: #9A7A1F; --chart-3: #2F6B3E;
+  --chart-4: #2E5E8C; --chart-5: #A85A3A; --grain: 0.04;
+}
+[data-palette="ocean-mist"] {
+  --bg: #EFF6F6; --surface: #F9FDFD; --text: #0F2430; --muted: #4F6A76;
+  --border: #CDE0E3; --accent: #0B6B74; --accent-2: #C44E40;
+  --success: #2F6B3E; --danger: #B3261E;
+  --chart-1: #0B6B74; --chart-2: #C44E40; --chart-3: #0F2430;
+  --chart-4: #6F9AA3; --chart-5: #B8862B; --grain: 0.03;
+}
+[data-palette="mono-signal"] {
+  --bg: #FAFAF7; --surface: #FFFFFF; --text: #111111; --muted: #5C5C5C;
+  --border: #D8D8D8; --accent: #C42E24; --accent-2: #111111;
+  --success: #2F6B3E; --danger: #B3261E;
+  --chart-1: #111111; --chart-2: #C42E24; --chart-3: #7A7A7A;
+  --chart-4: #BDBDBD; --chart-5: #B8862B; --grain: 0.02;
+}

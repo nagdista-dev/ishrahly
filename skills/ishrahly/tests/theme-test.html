@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ishrahly themes — dev board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans&family=DM+Serif+Display&family=Fraunces&family=IBM+Plex+Mono&family=IBM+Plex+Sans+Arabic&family=Inter&family=Instrument+Serif&family=JetBrains+Mono&family=Noto+Kufi+Arabic&family=Space+Grotesk&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/template/css/tokens.css">
+  <link rel="stylesheet" href="../assets/template/css/palettes.css">
+  <link rel="stylesheet" href="../assets/template/css/type.css">
+  <link rel="stylesheet" href="../assets/template/css/base.css">
+  <link rel="stylesheet" href="../assets/template/css/deck.css">
+  <link rel="stylesheet" href="../assets/template/css/layouts.css">
+  <link rel="stylesheet" href="../assets/template/css/themes.css">
+  <link rel="stylesheet" href="../assets/template/css/animations.css">
+  <link rel="stylesheet" href="../assets/template/css/rtl.css">
+  <link rel="stylesheet" href="../assets/template/css/print.css">
+  <style>
+    html, body { overflow: auto; height: auto; }
+    body { padding: 24px; background: #e8e4dc; }
+    .board { max-width: 1180px; margin: 0 auto; }
+    .board > h1 { font: 600 1.6rem/1.2 system-ui; margin: 0 0 4px; }
+    .board > p { font: 400 0.85rem/1.5 system-ui; margin: 0 0 24px; color: #555; }
+    .theme-block { margin-bottom: 40px; }
+    .direction { font: 600 0.72rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; color: #333; }
+    .test-stage { aspect-ratio: 16 / 9; position: relative; overflow: hidden; outline: 1px solid #bbb; background: #fff; }
+    .test-stage .slide { height: 100%; }
+    .swatches { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .swatch { width: 56px; height: 28px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); display: grid; place-items: center; font: 9px/1 ui-monospace, monospace; }
+    .type-sample { margin-top: 10px; padding: 12px 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .type-sample .display { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; }
+    .type-sample .body { font-family: var(--font-body); font-size: 0.9rem; line-height: 1.5; }
+    .type-sample .arabic { font-family: var(--font-body); font-size: 0.95rem; line-height: 1.7; direction: rtl; }
+  </style>
+</head>
+<body>
+<div class="board">
+  <h1>Theme board</h1>
+  <p>Four presets resolved through <code>resolveDesign()</code>. Same content, different Design Directions.</p>
+
+  <section class="theme-block" data-theme="editorial">
+    <p class="direction"></p>
+    <div class="test-stage" data-direction="ltr">
+      <section class="slide slide--cover is-active">
+        <header class="slide__head">
+          <p class="slide__eyebrow">ishrahly</p>
+          <h1 class="slide__title">The quiet science of attention</h1>
+          <p class="slide__subtitle">What a model looks at when it reads a sentence.</p>
+        </header>
+        <div class="slide__author">Made with ishrahly</div>
+      </section>
+    </div>
+    <div class="swatches" aria-hidden="true"></div>
+    <div class="type-sample">
+      <div class="display">Display: tokens to answers</div>
+      <div class="body">Body: an LLM predicts the next token, one at a time.</div>
+      <div class="arabic">عربي: الخلايا الجذعية قادرة على التجدد والتحول.</div>
+    </div>
+  </section>
+
+  <section class="theme-block" data-theme="studio">
+    <p class="direction"></p>
+    <div class="test-stage" data-direction="ltr">
+      <section class="slide slide--cover is-active">
+        <header class="slide__head">
+          <p class="slide__eyebrow">ishrahly</p>
+          <h1 class="slide__title">The quiet science of attention</h1>
+          <p class="slide__subtitle">What a model looks at when it reads a sentence.</p>
+        </header>
+        <div class="slide__author">Made with ishrahly</div>
+      </section>
+    </div>
+    <div class="swatches" aria-hidden="true"></div>
+    <div class="type-sample">
+      <div class="display">Display: tokens to answers</div>
+      <div class="body">Body: an LLM predicts the next token, one at a time.</div>
+      <div class="arabic">عربي: الخلايا الجذعية قادرة على التجدد والتحول.</div>
+    </div>
+  </section>
+
+  <section class="theme-block" data-theme="paper">
+    <p class="direction"></p>
+    <div class="test-stage" data-direction="ltr">
+      <section class="slide slide--cover is-active">
+        <header class="slide__head">
+          <p class="slide__eyebrow">ishrahly</p>
+          <h1 class="slide__title">The quiet science of attention</h1>
+          <p class="slide__subtitle">What a model looks at when it reads a sentence.</p>
+        </header>
+        <div class="slide__author">Made with ishrahly</div>
+      </section>
+    </div>
+    <div class="swatches" aria-hidden="true"></div>
+    <div class="type-sample">
+      <div class="display">Display: tokens to answers</div>
+      <div class="body">Body: an LLM predicts the next token, one at a time.</div>
+      <div class="arabic">عربي: الخلايا الجذعية قادرة على التجدد والتحول.</div>
+    </div>
+  </section>
+
+  <section class="theme-block" data-theme="night">
+    <p class="direction"></p>
+    <div class="test-stage" data-direction="ltr">
+      <section class="slide slide--cover is-active">
+        <header class="slide__head">
+          <p class="slide__eyebrow">ishrahly</p>
+          <h1 class="slide__title">The quiet science of attention</h1>
+          <p class="slide__subtitle">What a model looks at when it reads a sentence.</p>
+        </header>
+        <div class="slide__author">Made with ishrahly</div>
+      </section>
+    </div>
+    <div class="swatches" aria-hidden="true"></div>
+    <div class="type-sample">
+      <div class="display">Display: tokens to answers</div>
+      <div class="body">Body: an LLM predicts the next token, one at a time.</div>
+      <div class="arabic">عربي: الخلايا الجذعية قادرة على التجدد والتحول.</div>
+    </div>
+  </section>
+</div>
+
+<script src="../assets/template/js/themes.js"></script>
+<script>
+  (function () {
+    const TOKENS = ["bg", "text", "muted", "accent", "accent-2", "chart-1", "chart-2", "chart-3", "chart-4", "chart-5"];
+    document.querySelectorAll(".theme-block").forEach(function (block) {
+      const theme = block.dataset.theme;
+      const d = window.Ishrahly.resolveDesign({ theme: theme });
+
+      block.dataset.palette = d.palette;
+      block.dataset.type = d.typePair;
+      block.dataset.rhythm = d.rhythm;
+      block.dataset.motif = d.motif;
+      block.dataset.motion = d.motion;
+
+      const slide = block.querySelector(".slide");
+      slide.classList.add("slide--cover--" + d.cover);
+
+      block.querySelector(".direction").textContent =
+        theme + " → " + [d.palette, d.typePair, d.rhythm, d.motif, d.motion, d.cover].join(" / ");
+
+      const swatches = block.querySelector(".swatches");
+      TOKENS.forEach(function (token) {
+        const chip = document.createElement("span");
+        chip.className = "swatch";
+        chip.style.background = "var(--" + token + ")";
+        chip.style.color = "var(--bg)";
+        chip.textContent = token;
+        swatches.appendChild(chip);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

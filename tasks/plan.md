@@ -110,7 +110,7 @@ ishrahly/                          # repo root
 }
 ```
 
-- [ ] Create `LICENSE` with the MIT text and the copyright holder `<owner>` (placeholder until M6).
+- [ ] Create `LICENSE` with the MIT text and the copyright holder `nagdista-dev` (placeholder until M6).
 - [ ] Create `BACKLOG.md` with the v1 non-goals from `PLAN.md` §2.
 - [ ] Create `DECISIONS.md` with a header and an empty decision log table (`Date | Decision | Why`).
 
@@ -780,7 +780,7 @@ name: ishrahly
 description: Turn any topic into a beautiful, interactive, full-screen lesson deck with one idea per slide, explanatory visuals, and a quiz after every teaching slide. Use when the user asks to explain, teach, simplify, break down, or present any concept, system, document, codebase, paper, or decision — in any language — or asks for a presentation, slide deck, lesson, workshop, or visual explainer, even if they don't say "deck" or "slides".
 license: MIT
 metadata:
-  author: <owner>
+  author: nagdista-dev
   version: "1.0.0"
   display-name: "اشرحلي"
 ---
@@ -844,7 +844,7 @@ Create each reference with a clear purpose, examples, and no duplication of the 
 
 - [ ] Hero: tagline + GIF placeholder.
 - [ ] What it does (3 sentences).
-- [ ] Install: `npx skills add <owner>/ishrahly`.
+- [ ] Install: `npx skills add nagdista-dev/ishrahly`.
 - [ ] Try it: 3 prompts.
 - [ ] Live examples: 3 links.
 - [ ] Features: design direction, quizzes, themes, RTL, offline, editable, single-file.
@@ -863,7 +863,7 @@ Create each reference with a clear purpose, examples, and no duplication of the 
 
 **Steps:**
 
-- [ ] Confirm the skills CLI discovers exactly one skill at `skills/ishrahly/SKILL.md` (`npx skills add <owner>/ishrahly --list` once the repo exists, or a local-path install).
+- [ ] Confirm the skills CLI discovers exactly one skill at `skills/ishrahly/SKILL.md` (`npx skills add nagdista-dev/ishrahly --list` once the repo exists, or a local-path install).
 - [ ] Confirm the skill folder contains no planning docs, gallery, or evals.
 - [ ] Confirm a manual copy of `skills/ishrahly/` into `.claude/skills/ishrahly/` works in Claude Code.
 - [ ] If discovery fails, fix the layout; do not add a `.claude-plugin` manifest as a workaround.
@@ -1089,7 +1089,7 @@ Create each reference with a clear purpose, examples, and no duplication of the 
 
 ### Task 6.4: Install verification
 
-- [ ] `npx skills add <owner>/ishrahly --list` discovers the skill.
+- [ ] `npx skills add nagdista-dev/ishrahly --list` discovers the skill.
 - [ ] A fresh install works in a clean directory.
 - [ ] The skill can build a 5-slide deck from scratch.
 
@@ -1105,7 +1105,7 @@ Create each reference with a clear purpose, examples, and no duplication of the 
 
 ### Task 6.6: Publish
 
-- [ ] Create the GitHub repo under `<owner>/ishrahly` (replace the placeholder), push, and set the default branch to `main`.
+- [ ] Create the GitHub repo under `nagdista-dev/ishrahly` (replace the placeholder), push, and set the default branch to `main`.
 - [ ] Tag `v1.0.0`.
 - [ ] Verify the install command.
 - [ ] Announce.

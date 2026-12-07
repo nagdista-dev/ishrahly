@@ -57,7 +57,7 @@ Copied from `PLAN.md` §2. The executor does not reopen them.
 2. Slide count: auto by depth; quick 5–7, standard 8–12, deep 13–20. An explicit user count wins within 5–20.
 3. Visual direction: per-deck Design Direction from a curated library.
 4. Output: editable folder + single-file HTML export.
-5. GitHub handle: placeholder `<owner>` until M6.
+5. GitHub handle: placeholder `nagdista-dev` until M6.
 6. Demo topics: LLMs (EN), stem cells (AR), 2008 crisis (EN).
 7. License: MIT.
 8. Mobile: no-scroll compact slide layout.

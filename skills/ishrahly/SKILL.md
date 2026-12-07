@@ -3,7 +3,7 @@ name: ishrahly
 description: Turn any topic into a beautiful, interactive, full-screen lesson deck with one idea per slide, explanatory visuals, and a quiz after every teaching slide. Use when the user asks to explain, teach, simplify, break down, or present any concept, system, document, codebase, paper, or decision — in any language — or asks for a presentation, slide deck, lesson, workshop, or visual explainer, even if they don't say "deck" or "slides".
 license: MIT
 metadata:
-  author: <owner>
+  author: nagdista-dev
   version: "1.0.0"
   display-name: "اشرحلي"
 ---

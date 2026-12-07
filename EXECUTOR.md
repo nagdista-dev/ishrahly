@@ -36,7 +36,7 @@ Do not start coding before reading all four.
 
 **Not done:**
 
-- Publish to GitHub under the real `<owner>` handle (repo creation, Pages enable, tag `v1.0.0`, install-command verification against the live repo) — blocked on owner handle/repo.
+- Publish to GitHub under the real `nagdista-dev` handle (repo creation, Pages enable, tag `v1.0.0`, install-command verification against the live repo) — blocked on owner handle/repo.
 - Native-speaker review of the Arabic golden deck (owner M4 checkpoint).
 - Launch kit announcements (drafts can be prepared from `README.md`; posting is an owner action).
 

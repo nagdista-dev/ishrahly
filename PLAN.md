@@ -75,7 +75,7 @@ These are final. The executor does not reopen them without the user's approval.
 | 2 | Slide count | **Auto by depth**, proposed in the storyboard. Quick 5–7, standard 8–12, deep 13–20. | Content decides length; no padding. The user can override. |
 | 3 | Visual direction | **Per-deck Design Direction** chosen from a curated library: palette + type pair + rhythm + motif + motion + cover. Auto by topic/audience, with user override. | This is how we avoid template sameness while keeping quality. |
 | 4 | Output | **Editable folder + single-file HTML export.** Folder is the source of truth. | The folder is editable and modular; the single file is for sharing. |
-| 5 | GitHub handle | Placeholder `<owner>` until M6. | Not blocking the build; needed only for the install command and README. |
+| 5 | GitHub handle | Placeholder `nagdista-dev` until M6. | Not blocking the build; needed only for the install command and README. |
 | 6 | Demo topics | **LLMs (EN, Studio/technical)**, **stem cells (AR, Editorial/biological)**, **2008 crisis (EN, Paper/data)**. | Three decks, three different design directions, three audiences. |
 | 7 | License | **MIT.** | Maximum adoption; standard for the ecosystem. |
 | 8 | Mobile | **No-scroll compact slide layout.** Desktop-first; every slide must fit 390×844 without vertical scroll. | The user's rule: slides, never scrolling. |
@@ -623,12 +623,12 @@ Target: under 500 lines.
 
 ## 9. Publishing & growth
 
-- Repo: `<owner>/ishrahly`.
+- Repo: `nagdista-dev/ishrahly`.
 - Layout: `skills/ishrahly/` holds the skill (`SKILL.md`, `references/`, `assets/template/`, `scripts/`); the repo root holds `README.md`, `LICENSE`, docs, `gallery/`, and `evals/`. No plugin manifest in v1.
 - License: MIT.
 - Version: `1.0.0`.
 - Topics: `agent-skills`, `ai-skills`, `presentations`, `education`, `explain`, `arabic`, `rtl`.
-- Install: `npx skills add <owner>/ishrahly`.
+- Install: `npx skills add nagdista-dev/ishrahly`.
 - Indexing: automatic via anonymous install telemetry.
 - README: hero GIF, tagline, install, 3 prompts, live examples, features, compatibility, license.
 - Demo gallery: 3 decks on GitHub Pages.

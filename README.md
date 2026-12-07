@@ -19,7 +19,7 @@ you can present, edit, share as a single file, or print to PDF.
 ## Install
 
 ```bash
-npx skills add <owner>/ishrahly
+npx skills add nagdista-dev/ishrahly
 ```
 
 Requires an Agent Skills–compatible runtime (below) and Node 18+ for the

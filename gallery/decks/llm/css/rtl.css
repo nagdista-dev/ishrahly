@@ -9,10 +9,13 @@
   transform: scaleX(-1);
 }
 
-/* Progress fills from the right in RTL (the fill is an inline-start box). */
+/* Progress fills from the right in RTL: anchor the fill to the inline-end
+   side (physical left margin auto in RTL pushes the box to the right edge,
+   so it grows right-to-left). margin-inline-start:auto would leave it at
+   the physical left — the bug reported on the Arabic deck. */
 
 [dir="rtl"] .deck__progress-fill {
-  margin-inline-start: auto;
+  margin-inline-end: auto;
 }
 
 /* Arabic typography: 1.6-1.8 line-height, no letter-spacing, no faux styles. */

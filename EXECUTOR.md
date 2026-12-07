@@ -34,13 +34,14 @@ Do not start coding before reading all four.
 - Six eval cases created and run; benchmark in `evals/benchmark.md` (6/6 pass, single-run self-graded — see limitations there).
 - GitHub Pages workflow (`.github/workflows/pages.yml`) publishes `gallery/`.
 
+**Published (2026-12-07):** `nagdista-dev/ishrahly` (tag `v1.0.0`), Pages gallery live at https://nagdista-dev.github.io/ishrahly/, install verified (`npx skills add nagdista-dev/ishrahly`). Independent review round completed (security/compat/Arabic/adversarial): sanitizer + validator parity, Arabic wording fixes, WebKit/Firefox/print/touch verified. Launch kit drafted in `docs/launch/` (posting accounts are the owner's).
+
 **Not done:**
 
-- Publish to GitHub under the real `nagdista-dev` handle (repo creation, Pages enable, tag `v1.0.0`, install-command verification against the live repo) — blocked on owner handle/repo.
-- Native-speaker review of the Arabic golden deck (owner M4 checkpoint).
-- Launch kit announcements (drafts can be prepared from `README.md`; posting is an owner action).
+- Native-speaker review of the Arabic golden deck (owner M4 checkpoint; non-native expert review fixes landed, terminology to confirm against the school textbook in use).
+- Posting the launch announcements (needs owner accounts).
 
-**Next action:** owner reviews golden decks (especially Arabic), picks the GitHub handle, then Task 6.3/6.4/6.6.
+**Next action:** owner posts launch kit; native Arabic review when available.
 
 ---
 

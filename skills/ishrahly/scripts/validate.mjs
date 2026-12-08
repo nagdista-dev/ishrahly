@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // ishrahly — deck validator (SPEC.md §20).
-// Loads content/deck.js in a node:vm sandbox, checks §20.1 errors and
-// §20.2 warnings, prints the §20.3 report, exits 1 on any error.
+// Parses content/deck.js as a plain object literal (never executes it),
+// checks §20.1 errors and §20.2 warnings, prints the §20.3 report, and
+// exits 1 on any error.
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const SLIDE_TYPES = [
@@ -326,6 +326,64 @@ export function validateDeck(deckInput) {
       errors.push(`${label}: missing slide id (required, kebab-case)`);
     }
 
+    // --- composition contract (§10 required fields) ---
+    // A teaching slide without its visual is a wall of text in a deck that
+    // promises explanatory visuals. Catch it before the browser does.
+    const hasHtml = typeof slide.html === "string" && slide.html.trim() !== "";
+    const visualType = visual && typeof visual === "object" ? visual.type : "";
+    const hasVisual = !!visualType && visualType !== "none";
+    const REQUIRED_VISUAL = {
+      concept: ["flow", "layers", "compare", "timeline", "chart", "code", "quote", "stat", "diagram", "trap"],
+      flow: ["flow"],
+      compare: ["compare"],
+      timeline: ["timeline"],
+      data: ["chart", "stat"],
+      code: ["code"],
+    };
+    if (REQUIRED_VISUAL[slide.type] && !hasHtml && !hasVisual) {
+      errors.push(
+        `${label}: ${slide.type} slide needs a visual (${REQUIRED_VISUAL[slide.type].join("|")}) or html`,
+      );
+    } else if (REQUIRED_VISUAL[slide.type] && !hasHtml && hasVisual &&
+               !REQUIRED_VISUAL[slide.type].includes(visualType)) {
+      errors.push(
+        `${label}: ${slide.type} slide cannot use a "${visualType}" visual (expected ${REQUIRED_VISUAL[slide.type].join("|")})`,
+      );
+    }
+
+    if (slide.type === "compare" && visual && typeof visual === "object") {
+      const leftItems = Array.isArray(visual.left?.items) ? visual.left.items.length : 0;
+      const rightItems = Array.isArray(visual.right?.items) ? visual.right.items.length : 0;
+      if (leftItems < 2 || rightItems < 2) {
+        warnings.push(`${label}: compare sides need at least 2 items each (got ${leftItems}/${rightItems})`);
+      }
+    }
+
+    if (slide.type === "recap" && !hasHtml) {
+      const recapItems = Array.isArray(visual?.items) && visual.items.length
+        ? visual.items.length
+        : String(slide.body || "").split(/\n/).filter((s) => s.trim()).length;
+      if (recapItems < 3) {
+        warnings.push(`${label}: recap has ${recapItems} takeaway(s); 3-4 fill the layout and aid recall`);
+      }
+    }
+
+    if (slide.type === "concept" && !hasHtml) {
+      const bodyWords = wordCount(slide.body);
+      if (bodyWords < 18) {
+        warnings.push(
+          `${label}: concept body is only ${bodyWords} words; pair the visual with a full explanation (18-60)`,
+        );
+      }
+    }
+
+    if (slide.type === "data" && visual && visual.type === "chart") {
+      const points = Array.isArray(visual.values) ? visual.values.length : 0;
+      if (points < 3) {
+        warnings.push(`${label}: chart has ${points} point(s); 3-7 points read as a trend, not an anecdote`);
+      }
+    }
+
     // Quiz (§20.1 errors, §20.2 warnings).
     if (slide.quiz !== undefined && slide.quiz !== null) {
       if (slide.type === "cover" || slide.type === "recap" || slide.type === "sources") {
@@ -564,15 +622,255 @@ function printReport(result) {
   for (const warning of warnings) console.log(`    - ${warning}`);
 }
 
+/* ---------- safe deck source parser ----------
+   Validating a deck must never run the deck's code. `content/deck.js` is
+   authored data, but it is still an untrusted file from the caller's point
+   of view: VM contexts are not a security boundary, and a compromised deck
+   should not be able to read the environment while being validated.
+
+   This parser accepts exactly the schema shape the skill asks authors to
+   write: `window.ISHRAHLY_DECK = { ... };` with plain strings, numbers,
+   booleans, null, arrays, objects, comments and trailing commas. It does
+   not call functions, evaluate template interpolations, or resolve
+   identifiers. Anything else produces a clear error telling the author to
+   keep deck.js as a plain object literal. */
+export function parseDeckSource(source, filename = "content/deck.js") {
+  const text = String(source == null ? "" : source).replace(/^\uFEFF/, "");
+  if (text.length > 2_000_000) {
+    throw new Error(`${filename}: deck.js is larger than 2MB; split the content`);
+  }
+
+  let i = 0;
+  const n = text.length;
+
+  function fail(message) {
+    const before = text.slice(0, i);
+    const line = before.split("\n").length;
+    const column = i - before.lastIndexOf("\n");
+    throw new Error(`${filename}:${line}:${column}: ${message}`);
+  }
+
+  function skip() {
+    for (;;) {
+      while (i < n && /\s/.test(text[i])) i += 1;
+      if (text.startsWith("//", i)) {
+        i += 2;
+        while (i < n && text[i] !== "\n") i += 1;
+        continue;
+      }
+      if (text.startsWith("/*", i)) {
+        const end = text.indexOf("*/", i + 2);
+        if (end < 0) fail("unterminated comment");
+        i = end + 2;
+        continue;
+      }
+      break;
+    }
+  }
+
+  function identifier() {
+    const match = /^[A-Za-z_$][A-Za-z0-9_$]*/.exec(text.slice(i));
+    if (!match) return null;
+    i += match[0].length;
+    return match[0];
+  }
+
+  function string() {
+    const quote = text[i];
+    i += 1;
+    let out = "";
+    while (i < n) {
+      const ch = text[i];
+      i += 1;
+      if (ch === quote) return out;
+      if (quote === "`" && ch === "$" && text[i] === "{") {
+        fail("template interpolation is not supported; use a plain string");
+      }
+      if (ch === "\\") {
+        const esc = text[i];
+        i += 1;
+        if (esc === undefined) fail("unterminated escape sequence");
+        if (esc === "n") out += "\n";
+        else if (esc === "r") out += "\r";
+        else if (esc === "t") out += "\t";
+        else if (esc === "b") out += "\b";
+        else if (esc === "f") out += "\f";
+        else if (esc === "v") out += "\v";
+        else if (esc === "0") out += "\0";
+        else if (esc === "\n") {
+          // line continuation
+        } else if (esc === "x") {
+          const hex = text.slice(i, i + 2);
+          if (!/^[0-9a-fA-F]{2}$/.test(hex)) fail("invalid \\x escape");
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 2;
+        } else if (esc === "u") {
+          const hex = text.slice(i, i + 4);
+          if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail("invalid \\u escape");
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += 4;
+        } else {
+          out += esc;
+        }
+        continue;
+      }
+      if (ch === "\n" && quote !== "`") fail("unterminated string");
+      out += ch;
+    }
+    fail("unterminated string");
+  }
+
+  function number() {
+    const match = /^(?:0[xX][0-9a-fA-F]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/.exec(text.slice(i));
+    if (!match) return null;
+    i += match[0].length;
+    return Number(match[0]);
+  }
+
+  function object(depth) {
+    i += 1; // {
+    const out = {};
+    skip();
+    if (text[i] === "}") {
+      i += 1;
+      return out;
+    }
+    for (;;) {
+      skip();
+      let key;
+      if (text[i] === '"' || text[i] === "'" || text[i] === "`") {
+        key = string();
+      } else {
+        key = identifier();
+        if (key == null) fail("expected an object key");
+      }
+      skip();
+      if (text[i] !== ":") fail(`expected ":" after key "${key}"`);
+      i += 1;
+      const value = parseValue(depth + 1);
+      if (key !== "__proto__" && key !== "prototype") {
+        Object.defineProperty(out, key, {
+          value,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      }
+      skip();
+      if (text[i] === ",") {
+        i += 1;
+        skip();
+        if (text[i] === "}") {
+          i += 1;
+          return out;
+        }
+        continue;
+      }
+      if (text[i] === "}") {
+        i += 1;
+        return out;
+      }
+      fail('expected "," or "}" in object');
+    }
+  }
+
+  function array(depth) {
+    i += 1; // [
+    const out = [];
+    skip();
+    if (text[i] === "]") {
+      i += 1;
+      return out;
+    }
+    for (;;) {
+      out.push(parseValue(depth + 1));
+      if (out.length > 10000) fail("array is too large");
+      skip();
+      if (text[i] === ",") {
+        i += 1;
+        skip();
+        if (text[i] === "]") {
+          i += 1;
+          return out;
+        }
+        continue;
+      }
+      if (text[i] === "]") {
+        i += 1;
+        return out;
+      }
+      fail('expected "," or "]" in array');
+    }
+  }
+
+  function parsePrimary(depth) {
+    if (depth > 80) fail("object nesting is too deep");
+    skip();
+    const ch = text[i];
+    if (ch === "{") return object(depth);
+    if (ch === "[") return array(depth);
+    if (ch === '"' || ch === "'" || ch === "`") return string();
+    if (ch === "-" || ch === "+") {
+      i += 1;
+      skip();
+      const value = number();
+      if (value == null) fail("a sign must be followed by a number");
+      return ch === "-" ? -value : value;
+    }
+    const num = number();
+    if (num != null) return num;
+    const id = identifier();
+    if (id === "true") return true;
+    if (id === "false") return false;
+    if (id === "null") return null;
+    if (id === "undefined") return undefined;
+    fail(
+      id
+        ? `unsupported value "${id}" — deck.js must be a plain object literal (no function calls or computed values)`
+        : `unexpected character "${ch}" in deck.js`,
+    );
+  }
+
+  function parseValue(depth) {
+    let value = parsePrimary(depth);
+    for (;;) {
+      skip();
+      if (text[i] !== "+") return value;
+      i += 1;
+      const right = parsePrimary(depth);
+      if (typeof value === "string" && typeof right === "string") value += right;
+      else if (typeof value === "number" && typeof right === "number") value += right;
+      else fail('"+" is only supported between two strings or two numbers in deck.js');
+    }
+  }
+
+  // Expected prologue: window.ISHRAHLY_DECK = <literal>;
+  skip();
+  if (identifier() !== "window") fail("content/deck.js must assign window.ISHRAHLY_DECK");
+  skip();
+  if (text[i] !== ".") fail("content/deck.js must assign window.ISHRAHLY_DECK");
+  i += 1;
+  skip();
+  if (identifier() !== "ISHRAHLY_DECK") fail("content/deck.js must assign window.ISHRAHLY_DECK");
+  skip();
+  if (text[i] !== "=") fail('expected "=" after window.ISHRAHLY_DECK');
+  i += 1;
+  const deck = parseValue(0);
+  skip();
+  if (text[i] === ";") {
+    i += 1;
+    skip();
+  }
+  if (i < n) fail("unexpected code after the deck object; deck.js must stay a plain object literal");
+  return deck;
+}
+
 function loadDeck(folder) {
   const file = path.join(folder, "content", "deck.js");
   if (!existsSync(file)) {
     throw new Error(`missing content/deck.js at ${file}`);
   }
-  const code = readFileSync(file, "utf8");
-  const sandbox = { window: {} };
-  vm.runInNewContext(code, sandbox, { filename: file });
-  return sandbox.window.ISHRAHLY_DECK;
+  return parseDeckSource(readFileSync(file, "utf8"), file);
 }
 
 function main() {

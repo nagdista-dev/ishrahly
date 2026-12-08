@@ -76,7 +76,8 @@ window.Ishrahly = window.Ishrahly || {};
       close: "Close",
       tryAgain: "Try again",
       next: "Next slide",
-      notQuite: "Not quite — try again."
+      notQuite: "Not quite — try again.",
+      lesson: "Lesson"
     },
     ar: {
       quizBar: "اختبر فهمك · سؤال واحد",
@@ -84,7 +85,8 @@ window.Ishrahly = window.Ishrahly || {};
       close: "إغلاق",
       tryAgain: "حاول مرة أخرى",
       next: "الشريحة التالية",
-      notQuite: "ليس صحيحًا تمامًا — حاول مرة أخرى."
+      notQuite: "ليس صحيحًا تمامًا — حاول مرة أخرى.",
+      lesson: "درس"
     }
   };
 
@@ -281,14 +283,12 @@ window.Ishrahly = window.Ishrahly || {};
   }
 
   /* ---------- trusted-markup sanitizer (defense in depth) ----------
-     slide.html and visual.markup are inserted via innerHTML. The validator
-     (scripts/validate.mjs) denylists literal tokens, but entity/tab-obfuscated
-     schemes and slash-separated event attributes slip past substring scans,
-     so the renderer strips dangerous nodes/attributes itself. This runs
-     while the subtree is still detached from the document (slides are built
-     detached and appended afterwards), i.e. before load/SMIL/toggle events
-     can fire. It is NOT a general HTML sanitizer: https links and inline
-     styles from authored content remain, by design. */
+     slide.html and visual.markup are authored strings. They are parsed in an
+     inert DOMParser document first (no scripts run, no images load), then
+     sanitized, then imported as nodes. Parsing inert first closes the window
+     where an event handler or image in a detached innerHTML subtree could
+     fire before the sanitizer ran. It is NOT a general HTML sanitizer:
+     https links and inline styles from authored content remain, by design. */
   var BLOCKED_MARKUP_TAGS = {
     script: 1, iframe: 1, object: 1, embed: 1, form: 1, base: 1,
     meta: 1, link: 1, frame: 1, frameset: 1, applet: 1, style: 1
@@ -336,11 +336,37 @@ window.Ishrahly = window.Ishrahly || {};
           }
         } else if (lower === "style") {
           var styleVal = String(node.getAttribute(name) || "");
-          if (/(javascript:|expression\s*\()/i.test(styleVal)) node.removeAttribute(name);
+          // Inline styles may not run code, but url() can still load a remote
+          // resource. Authored diagrams can use presentation attributes.
+          if (/(javascript:|expression\s*\(|url\s*\()/i.test(styleVal)) node.removeAttribute(name);
         }
       });
     });
     return root;
+  }
+
+  function parseTrustedMarkup(markup) {
+    var text = String(markup == null ? "" : markup);
+    if (!text.trim()) return null;
+    if (typeof DOMParser === "undefined") return null;
+    var doc = new DOMParser().parseFromString(text, "text/html");
+    if (!doc || !doc.body) return null;
+    sanitizeMarkup(doc.body);
+    return doc.body;
+  }
+
+  function importMarkup(target, markup) {
+    var body = parseTrustedMarkup(markup);
+    if (!body) return target;
+    var nodes = Array.prototype.slice.call(body.childNodes);
+    nodes.forEach(function (node) {
+      try {
+        target.appendChild(document.importNode(node, true));
+      } catch (e) {
+        target.appendChild(node);
+      }
+    });
+    return target;
   }
 
   function sourceEntryText(entry) {
@@ -458,12 +484,23 @@ window.Ishrahly = window.Ishrahly || {};
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", String(labelText));
 
-    // 4 grid lines above the axis, plus the axis itself.
+    // 4 grid lines above the axis, plus the axis itself, with value labels
+    // so the chart carries a scale instead of floating bars.
+    var maxValue = chartMax(values);
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       var y = CHART_AXIS_Y - f * (CHART_AXIS_Y - CHART_TOP);
       svg.appendChild(svgEl("line", { class: "chart__grid", x1: CHART_LEFT, y1: round1(y), x2: CHART_RIGHT, y2: round1(y) }));
+      svg.appendChild(svgEl("text", {
+        class: "chart__axis-label",
+        x: CHART_LEFT - 10,
+        y: round1(y + 4),
+        "text-anchor": "end"
+      }, formatChartValue(round1(maxValue * f), meta, unit)));
     });
     svg.appendChild(svgEl("line", { class: "chart__axis", x1: CHART_LEFT, y1: CHART_AXIS_Y, x2: CHART_RIGHT, y2: CHART_AXIS_Y }));
+    svg.appendChild(svgEl("text", {
+      class: "chart__axis-label", x: CHART_LEFT - 10, y: CHART_AXIS_Y + 4, "text-anchor": "end"
+    }, formatChartValue(0, meta, unit)));
 
     var highlights = [];
     if (Array.isArray(visual.highlight)) highlights = visual.highlight.slice();
@@ -549,10 +586,33 @@ window.Ishrahly = window.Ishrahly || {};
   function buildDiagram(visual) {
     var viz = el("div", { class: "viz viz--diagram" });
     var d = el("div", { class: "diagram" });
-    d.innerHTML = String(visual.markup || "");
-    sanitizeMarkup(d);
+    importMarkup(d, visual.markup);
     viz.appendChild(d);
     return viz;
+  }
+
+  /* Decorative cover rail: used when a cover has no visual of its own.
+     Purely presentational (aria-hidden) and mirrored by CSS in RTL. */
+  function buildCoverRail(lang) {
+    var rail = el("div", { class: "cover-rail", "aria-hidden": "true" });
+    var art = el("div", { class: "cover-rail__art" });
+    var svg = svgEl("svg", { viewBox: "20 52 280 306", focusable: "false", "aria-hidden": "true" });
+    [122, 82, 42].forEach(function (r) {
+      svg.appendChild(svgEl("circle", {
+        cx: 160, cy: 206, r: r, fill: "none",
+        stroke: "currentColor", "stroke-width": 1,
+        opacity: r === 42 ? 0.7 : 0.32
+      }));
+    });
+    svg.appendChild(svgEl("line", { x1: 160, y1: 20, x2: 160, y2: 392, stroke: "currentColor", "stroke-width": 1, opacity: 0.22 }));
+    svg.appendChild(svgEl("line", { x1: 20, y1: 206, x2: 300, y2: 206, stroke: "currentColor", "stroke-width": 1, opacity: 0.22 }));
+    svg.appendChild(svgEl("circle", { class: "cover-rail__dot", cx: 232, cy: 134, r: 5, stroke: "none" }));
+    svg.appendChild(svgEl("circle", { cx: 160, cy: 206, r: 4, fill: "currentColor", stroke: "none" }));
+    art.appendChild(svg);
+    rail.appendChild(art);
+    rail.appendChild(el("span", { class: "cover-rail__label", text: tFor(lang, "lesson") }));
+    rail.appendChild(el("span", { class: "cover-rail__index", text: "01" }));
+    return rail;
   }
 
   function trapLabels(variant, lang) {
@@ -808,8 +868,7 @@ window.Ishrahly = window.Ishrahly || {};
     /* Main */
     if (hasHtml) {
       var htmlMain = el("div", { class: "slide__main" });
-      htmlMain.innerHTML = slide.html;
-      sanitizeMarkup(htmlMain);
+      importMarkup(htmlMain, slide.html);
       section.appendChild(htmlMain);
     } else if (showBody || visualEl) {
       if (isFullBleed && visualEl && !showBody) {
@@ -855,6 +914,9 @@ window.Ishrahly = window.Ishrahly || {};
       var author = String(slide.author || meta.author || (creditOn ? "Made with ishrahly" : ""));
       if (author) {
         section.appendChild(el("div", { class: "slide__author", text: author }));
+      }
+      if (!visualEl && variant !== "quote" && variant !== "number") {
+        section.appendChild(buildCoverRail(lang));
       }
     } else {
       var footer = el("footer", { class: "slide__footer anim-footer", style: "--i:" + nextI() });
@@ -929,10 +991,7 @@ window.Ishrahly = window.Ishrahly || {};
     setData(root, "direction", direction);
     if (meta.title) document.title = String(meta.title);
 
-    // Clear root.
-    if (typeof root.innerHTML === "string" || "innerHTML" in root) {
-      try { root.innerHTML = ""; } catch (e) {}
-    }
+    // Clear root without innerHTML (content is built as nodes below).
     while (root.firstChild) {
       root.removeChild(root.firstChild);
     }

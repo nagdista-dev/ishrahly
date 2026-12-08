@@ -169,7 +169,13 @@ Read `references/slide-types.md`, `references/design-system.md`,
    `compare`, `timeline`, `data`, `code`, `trap`) gets a quiz in `inline` mode.
 4. Respect content budgets; **split slides that don't fit — never shrink
    text below the minimum, never add scroll** (`references/slide-types.md`).
-5. Validate from the skill folder:
+5. **Compose, don't stack.** Every teaching slide pairs its headline with a
+   real visual (or `html`). A slide that still reads as "headline + one
+   paragraph" with the visual deleted is unfinished. The cover needs one
+   anchor (art, stat, diagram, quote) balanced against the title; recap and
+   sources fill the width — never a narrow list floating in the middle.
+   Recipes per type: `references/slide-types.md` §Composition.
+6. Validate from the skill folder:
 
    ```bash
    node <skill>/scripts/validate.mjs ./ishrahly-<slug>/
@@ -190,6 +196,18 @@ Read `references/qa.md` and `references/troubleshooting.md` first.
   - Overview, fullscreen, help, deep link `#/slide-id`, touch swipe.
   - Reduced motion: transforms + count-ups off. Print: one slide per page.
   - RTL decks: mirroring, bidi isolation, Arabic shaping (see `references/rtl-i18n.md`).
+- **Composition gate.** Screenshot every slide at 1280×720 before delivery:
+  - header and body read as one block (no dead band taller than two grid
+    gaps between them — the old "title at the top, paragraph halfway down"
+    bug);
+  - no content block narrower than ~55% of the canvas unless it is a
+    deliberate centered statement/quote;
+  - cover has a visual anchor or ornament opposite the title — no empty top
+    half; recap/sources fill the main area; trap text is vertically centered;
+  - a slide that looks like a document page (title + paragraph, no visual
+    structure) fails, even when it does not overflow.
+  RTL decks: repeat the same read-back mirrored. Detail:
+  `references/qa.md` §7.
 - **Sameness audit:** list types + variants; check no variant 3× in a row,
   ≥5 types in 10 slides, ≥1 statement/full-bleed, ≥1 asymmetric split,
   varied visual types, Design Direction differs from any deck built this
@@ -224,7 +242,9 @@ in the deck folder; open it and re-check once. Revisions: read
    motion + cover from the curated library, justified in one line.
 3. **No template sameness.** Varied types/variants/visuals; sameness audit
    in Phase 4. A clone of a golden deck (or this session's last deck) fails QA.
-4. **One idea per slide.** Respect budgets in `references/slide-types.md`.
+4. **One idea per slide, and one visual.** Respect budgets in
+   `references/slide-types.md`; a teaching slide with no visual structure is
+   not finished.
 5. **Quiz after every teaching slide** (default). Distractors = real
    misconceptions; explanation teaches *why*. First attempt counts.
 6. **Accuracy.** 3–5 real sources, cited with access dates; label

@@ -39,6 +39,27 @@ Display = `--font-display` (cover/statement headlines, scaled by
 `dir="ltr"`. Headlines tight (1.05), body normal–relaxed. Never letter-space
 Arabic; never faux-bold/faux-italic Arabic (`rtl-i18n.md`).
 
+**Fluid slide type.** The shell scales two roles with the stage so 1280 and
+1920 keep the same optical hierarchy: `.slide__title` uses
+`clamp(2.45rem, 4.2vw, 3.95rem)` and `.slide__body`
+`clamp(1.05rem, 1.35vw, 1.28rem)`. Type-specific rules (cover, statement,
+definition, stat) override with their own clamps. The `--text-*` tokens
+remain the scale for UI, cards and inline text. If a long headline needs
+more than two lines at 1280×720, shorten it; do not shrink the clamp.
+
+## Slide shell (what holds the composition)
+
+- `.slide` is a flex column with `--slide-pad` and `--grid-gap`.
+- `.slide__main` is `flex: 1`, a 12-column grid; header + main + footer share
+  one column, and the footer sits on the floor (`margin-top: auto`).
+- Body and visual must start on the **same row** in split layouts
+  (`align-items: start`). The old vertically-centered body produced the
+  "headline at the top, paragraph halfway down" bug.
+- Statement slides center the head inside the remaining space; they do not
+  center the footer.
+- Cover variants own their grid (`big-type`/`split`/`diagram`/`quote`/
+  `number`); solo covers get a `.cover-rail` ornament in the empty corner.
+
 ## Contrast (WCAG 2.2 AA — non-negotiable)
 
 - Body text ≥ 4.5:1, large text/UI ≥ 3:1, every palette, on `--bg` **and**

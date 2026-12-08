@@ -91,6 +91,30 @@ palette of a deck the user shows you or you built earlier this session.
 Theme presets bundle a sensible default set (`editorial`, `studio`, `paper`,
 `night`); pick theme, then override only what the topic demands.
 
+## Composition is part of the direction (not just palette + type)
+
+Palette and type are the paint; composition is the drawing. Two decks with
+the same palette but different composition still read as different designs,
+while two decks with different palettes and identical composition read as
+one template. When you choose a Design Direction, choose its composition
+temperature too:
+
+| Direction signal | Composition bias |
+|---|---|
+| Technical / product | left-aligned, 8/4 or 7/5 splits, diagram in the wide column, dense rules |
+| Editorial / humanities | asymmetric text column, oversized display type, full-width recap rows, generous margins |
+| Cinematic / science | centered statement, full-bleed diagram or stat, very few elements, deep negative space |
+| Classroom / health | 7/5 split with a calm visual, cards only for recap, readable 1.1–1.2rem body |
+
+Every deck must include at least one **asymmetric split** and one
+**full-width** moment (statement, timeline, code, or recap rows). Covers need
+an anchor in the top half, not just a title sliding to the bottom.
+
+Anti-dead-space rule: on a 16:9 canvas, no block of content may leave a
+contiguous empty band taller than ~15% of the slide height *without* a
+deliberate reason (statement/quote/cover breathing room). Recipes per type:
+`slide-types.md` §Composition; gate: `qa.md` §7.
+
 ## "Justify in one line" rule
 
 Every Design Direction carries a *Why* in `storyboard.md`: topic signal →
@@ -106,6 +130,9 @@ A deck fails if any hold:
 - No `statement` or full-bleed slide.
 - No asymmetric split (7/5, 8/4, 5/7).
 - Every slide uses the same visual type.
+- A teaching slide has no visual at all (headline + paragraph only).
+- A slide leaves an accidental dead band taller than ~15% of the canvas
+  (`qa.md` §7).
 - Design brief missing or generic.
 - Deck reads as a clone of a golden deck or any deck built this session —
   compare type/variant lists + direction against them; change palette, type

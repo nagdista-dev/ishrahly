@@ -103,7 +103,6 @@ window.Ishrahly = window.Ishrahly || {};
    *                   available (preserves CSS custom properties like --i),
    *                   or an object of properties / custom properties
    * attrs.dataset  -> object assigned onto node.dataset
-   * attrs.innerHTML-> trusted markup only (used by render for html/diagram)
    * attrs.onX      -> addEventListener("x", fn) when fn is a function
    * everything else-> setAttribute(key, String(value)); `true` sets "",
    *                   false/null/undefined are skipped.
@@ -145,8 +144,6 @@ window.Ishrahly = window.Ishrahly || {};
               node.setAttribute(attrName, String(val[dk]));
             }
           });
-        } else if (key === "innerHTML") {
-          node.innerHTML = String(val);
         } else if (key.indexOf("on") === 0 && typeof val === "function" && key.length > 2) {
           var evt = key.slice(2).toLowerCase();
           if (typeof node.addEventListener === "function") node.addEventListener(evt, val);

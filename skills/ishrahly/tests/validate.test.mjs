@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateDeck } from "../scripts/validate.mjs";
+import { validateDeck, parseDeckSource } from "../scripts/validate.mjs";
 
 function baseDeck() {
   return {
@@ -225,4 +225,54 @@ test("missing slide id is an error", () => {
   delete deck.slides[1].id;
   const result = validateDeck(deck);
   assert.ok(result.errors.some((e) => /missing slide id/.test(e)), result.errors.join("; "));
+});
+
+test("parseDeckSource reads a plain window.ISHRAHLY_DECK literal", () => {
+  const deck = parseDeckSource(`
+    // author comment
+    window.ISHRAHLY_DECK = {
+      meta: { title: "اختبار", language: "ar", direction: "rtl", },
+      slides: [
+        { id: "a", type: "cover", title: "مرحبًا", subtitle: "سطر" + " آخر", },
+      ],
+    };
+  `);
+  assert.equal(deck.meta.title, "اختبار");
+  assert.equal(deck.slides[0].subtitle, "سطر آخر");
+});
+
+test("parseDeckSource rejects executable code instead of running it", () => {
+  const source = `
+    window.ISHRAHLY_DECK = (function () {
+      require("node:fs").writeFileSync("/tmp/ishrahly-pwn", "x");
+      return { meta: {}, slides: [] };
+    })();
+  `;
+  assert.throws(() => parseDeckSource(source), /plain object literal|unexpected/i);
+});
+
+test("parseDeckSource rejects template interpolation", () => {
+  const source = `window.ISHRAHLY_DECK = { meta: { title: \`x\${process.env.HOME}\` } };`;
+  assert.throws(() => parseDeckSource(source), /interpolation/i);
+});
+
+test("parseDeckSource rejects code after the literal", () => {
+  const source = `window.ISHRAHLY_DECK = { meta: {}, slides: [] }; require("node:fs");`;
+  assert.throws(() => parseDeckSource(source), /plain object literal|unexpected code/i);
+});
+
+test("parseDeckSource refuses prototype keys instead of mutating objects", () => {
+  const deck = parseDeckSource(`window.ISHRAHLY_DECK = { meta: {}, slides: [], __proto__: { polluted: true } };`);
+  assert.equal({}.polluted, undefined);
+  assert.equal(deck.polluted, undefined);
+});
+
+test("new visual contract: teaching slides without a visual are errors", () => {
+  const deck = structuredClone(baseDeck());
+  deck.slides[1].visual = { type: "none" };
+  const result = validateDeck(deck);
+  assert.ok(
+    result.errors.some((e) => /concept slide needs a visual/.test(e)),
+    result.errors.join("; "),
+  );
 });

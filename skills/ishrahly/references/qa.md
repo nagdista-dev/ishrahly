@@ -72,7 +72,44 @@ unclipped · numerals match `meta.numerals` · native-speaker review noted.
 - [ ] High-stakes disclaimer present when applicable (`accuracy.md`).
 - [ ] Voice slop-grep clean (`voice.md`): unlock/delve/seamless/"it's not…"/emoji.
 
-## 7. Design checks + sameness audit (from `art-direction.md`)
+## 7. Visual composition gate (every slide, not just the cover)
+
+Screenshot each slide at 1280×720 (and once at 390×844). A slide passes only
+if all of these hold:
+
+- [ ] Header and body read as one composition. No dead band taller than two
+      grid gaps between the headline and the content below it. (The common
+      bug: title pinned top, paragraph vertically centered halfway down.)
+- [ ] Content uses the canvas: no text/list block narrower than ~55% of the
+      slide width unless it is a deliberately centered statement or quote.
+- [ ] Cover: title and one anchor (visual, stat, diagram, rail) balance the
+      top and bottom halves. No quadrant is empty by accident.
+- [ ] Recap and sources fill the main area (cards/rows), not a list floating
+      in the middle with equal dead bands above and below.
+- [ ] Trap: myth/fact text is centered in its panel, not stuck to the top of
+      a 400px box. Compare: panels use the height; no single-line items in a
+      half-empty box.
+- [ ] Flow/timeline: the diagram reads as a path (line, nodes, order), not as
+      evenly spaced text columns. Labels do not collide with connectors.
+- [ ] Media/diagram: no stretched raster, no clipped SVG, no visual smaller
+      than its column.
+- [ ] Arabic: repeat the pass mirrored. Footer URLs/numbers read LTR, not
+      `//https://…`; the layers staircase mirrors; the flow order is RTL.
+
+Quick automated pass (optional, dev-only):
+
+```bash
+node <skill>/scripts/audit.mjs ./ishrahly-<slug>/
+```
+
+It catches console errors and overflow, and writes `audit-shots/cover.png`;
+screenshot the rest, because dead space and weak composition are visual
+judgements the DOM cannot score.
+
+If a slide still looks like a document page — headline, paragraph, nothing
+else — redesign it or cut it. Overflow-free is the floor, not the bar.
+
+## 8. Design checks + sameness audit (from `art-direction.md`)
 
 1. List every slide's type + variant + visual type in order.
 2. Fail if: variant 3× in a row · <5 types in a 10-slide deck · no
